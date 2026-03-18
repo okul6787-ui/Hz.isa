@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hz. İsa (a.s.) — Kapsamlı Hayat Ansiklopedisi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050e07;--bg2:#071209;--bg3:#0a1a0e;--bg4:#0d2214;
+  --card:#0f1f12;--card2:#122418;
+  --border:rgba(60,160,80,0.18);--border2:rgba(100,200,120,0.28);
+  --green:#4caf6f;--green-l:#7dd99a;--green-d:#2d6e4e;--green-s:#1a3d25;
+  --gold:#c9a84c;--gold-l:#e8d08a;--gold-d:#8b6914;
+  --teal:#3ab87a;--blue:#4a90d9;
+  --text:#e6f4ea;--text-m:#9dbfaa;--text-s:#5a8a6a;--text-xs:#3d6b4e;
+  --white:#f5faf6;
+  --r:14px;--r2:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Crimson Pro',serif;font-size:17px;line-height:1.8;overflow-x:hidden;}
+
+/* ============ CANVAS ============ */
+#bg-c{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px 100px;z-index:1;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:-1;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:0.2;filter:sepia(20%) hue-rotate(80deg) saturate(0.7);}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,14,7,0.5) 0%,rgba(5,14,7,0.92) 100%);}
+.hero-veil{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 30%,rgba(76,175,111,0.12),transparent 70%);z-index:0;}
+.hero-inner{position:relative;z-index:2;max-width:860px;}
+.hero-ar{font-family:'Amiri',serif;font-size:clamp(2rem,5vw,3.8rem);color:var(--gold);text-shadow:0 0 50px rgba(201,168,76,0.4);margin-bottom:8px;animation:fd 1s ease both;}
+.hero-title{font-family:'Cinzel Decorative',serif;font-size:clamp(2.4rem,7vw,5.5rem);font-weight:700;background:linear-gradient(135deg,var(--green-l),var(--green),var(--gold-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:12px;animation:fd 1s 0.1s ease both;}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.25rem);color:var(--text-m);font-style:italic;margin-bottom:10px;animation:fd 1s 0.15s ease both;}
+.hero-dates{font-size:0.85rem;color:var(--text-s);letter-spacing:0.15em;margin-bottom:36px;animation:fd 1s 0.2s ease both;}
+.hero-ayah{background:rgba(76,175,111,0.07);border:1px solid rgba(76,175,111,0.22);border-radius:14px;padding:22px 36px;max-width:700px;margin:0 auto 36px;animation:fd 1s 0.28s ease both;}
+.hero-ayah .ar{font-family:'Amiri',serif;font-size:1.45rem;color:var(--gold-l);direction:rtl;line-height:2.2;margin-bottom:8px;}
+.hero-ayah .tr{font-size:0.88rem;color:var(--text-m);font-style:italic;}
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;color:var(--green);font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:6px;animation:bounce 2s infinite;}
+.scroll-hint svg{width:18px;opacity:0.7;}
+
+/* ============ STATS ============ */
+.stats-bar{position:relative;z-index:2;background:rgba(7,18,9,0.95);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stats-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;}
+.stat-item{padding:28px 36px;text-align:center;border-right:1px solid var(--border);flex:1;min-width:120px;}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'Cinzel Decorative',serif;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--green);display:block;line-height:1;}
+.stat-label{font-size:0.7rem;color:var(--text-s);letter-spacing:0.2em;text-transform:uppercase;display:block;margin-top:6px;}
+
+/* ============ NAV ============ */
+nav{position:sticky;top:0;z-index:200;background:rgba(5,14,7,0.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-wrap{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:54px;gap:8px;flex-wrap:wrap;}
+.nav-brand{font-family:'Cinzel Decorative',serif;font-size:0.78rem;color:var(--green);text-decoration:none;white-space:nowrap;}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;}
+.nav-links a{color:var(--text-s);text-decoration:none;font-size:0.72rem;padding:5px 10px;border-radius:6px;transition:all 0.2s;font-family:'Crimson Pro',serif;}
+.nav-links a:hover{color:var(--green-l);background:rgba(76,175,111,0.1);}
+
+/* ============ UTILS ============ */
+section{position:relative;z-index:1;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+.sec-head{text-align:center;margin-bottom:70px;}
+.sec-tag{display:inline-block;font-size:0.63rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--green);border:1px solid rgba(76,175,111,0.3);padding:4px 16px;border-radius:20px;margin-bottom:14px;}
+.sec-head h2{font-family:'Cinzel Decorative',serif;font-size:clamp(1.6rem,4vw,2.8rem);color:var(--text);margin-bottom:14px;line-height:1.2;}
+.sec-head h2 span{color:var(--green);}
+.sec-head h2 .g{color:var(--gold);}
+.sec-head p{color:var(--text-m);max-width:640px;margin:0 auto;font-size:1rem;}
+.divider{width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);margin:16px auto 0;}
+
+/* ============ OZET ============ */
+#ozet{padding:90px 0;background:linear-gradient(180deg,var(--bg),var(--bg2));}
+.ozet-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.ozet-table{width:100%;border-collapse:collapse;}
+.ozet-table tr{border-bottom:1px solid var(--border);}
+.ozet-table tr:last-child{border-bottom:none;}
+.ozet-table td{padding:11px 16px;font-size:0.88rem;}
+.ozet-table td:first-child{color:var(--text-s);width:38%;font-weight:600;letter-spacing:0.03em;}
+.ozet-table td:last-child{color:var(--text-m);}
+.ozet-box{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:var(--r);padding:28px 24px;}
+.ozet-box h3{font-family:'Cinzel Decorative',serif;font-size:0.9rem;color:var(--green);margin-bottom:16px;}
+.ozet-ayah-block{text-align:center;padding:24px;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.18);border-radius:12px;margin-bottom:16px;}
+.ozet-ayah-block .ar{font-family:'Amiri',serif;font-size:1.4rem;color:var(--gold-l);direction:rtl;line-height:2.1;}
+.ozet-ayah-block .tr{font-size:0.83rem;color:var(--text-m);font-style:italic;margin-top:8px;}
+.ozet-ayah-block .ref{font-size:0.72rem;color:var(--gold-d);margin-top:6px;}
+.ozet-names{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.name-badge{background:rgba(76,175,111,0.1);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:0.78rem;color:var(--green-l);}
+
+/* ============ TIMELINE ============ */
+#hayat{padding:100px 0;background:linear-gradient(180deg,var(--bg2),var(--bg3),var(--bg2));}
+.tl-wrap{position:relative;padding:0;}
+.tl-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--green),var(--green-d),transparent);transform:translateX(-50%);}
+.tl-item{display:grid;grid-template-columns:1fr 80px 1fr;margin-bottom:60px;align-items:start;}
+.tl-item .tl-side-l{grid-column:1;padding-right:40px;text-align:right;}
+.tl-item .tl-mid{grid-column:2;display:flex;justify-content:center;padding-top:10px;}
+.tl-item .tl-side-r{grid-column:3;padding-left:40px;}
+.tl-item.flip .tl-side-l{grid-column:3;padding-left:40px;padding-right:0;text-align:left;grid-row:1;}
+.tl-item.flip .tl-mid{grid-column:2;grid-row:1;}
+.tl-item.flip .tl-side-r{grid-column:1;padding-right:40px;padding-left:0;text-align:right;grid-row:1;}
+.tl-dot{width:18px;height:18px;border-radius:50%;background:var(--green);border:3px solid var(--bg2);box-shadow:0 0 14px rgba(76,175,111,0.7);flex-shrink:0;}
+.tl-dot.gold{background:var(--gold);box-shadow:0 0 14px rgba(201,168,76,0.7);}
+.tl-card{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:var(--r);padding:24px 26px;transition:border-color 0.3s;}
+.tl-card:hover{border-color:var(--border2);}
+.tl-card .label{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--green);margin-bottom:6px;display:block;}
+.tl-card h3{font-family:'Cinzel Decorative',serif;font-size:0.92rem;color:var(--text);margin-bottom:12px;line-height:1.4;}
+.tl-card p{color:var(--text-m);font-size:0.88rem;line-height:1.9;margin-bottom:10px;}
+.tl-card p:last-child{margin-bottom:0;}
+.tl-card .ayah{background:rgba(201,168,76,0.06);border-left:3px solid var(--gold);padding:9px 14px;border-radius:0 8px 8px 0;font-style:italic;font-size:0.82rem;color:#c8b87a;line-height:1.8;margin-top:10px;}
+.tl-item.flip .tl-card .ayah{border-left:none;border-right:3px solid var(--gold);border-radius:8px 0 0 8px;}
+.tl-img{border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 10px 32px rgba(0,0,0,0.5);margin-top:0;}
+.tl-img img{width:100%;height:185px;object-fit:cover;filter:sepia(15%) saturate(0.8) hue-rotate(80deg);display:block;}
+.tl-art{height:185px;background:radial-gradient(ellipse at center,rgba(76,175,111,0.13),rgba(12,31,19,0.95));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+.tl-art .big{font-size:3rem;}
+.tl-art small{font-family:'Crimson Pro',serif;font-size:0.7rem;color:var(--text-s);letter-spacing:0.1em;}
+
+/* ============ SEVDIKLERI ============ */
+#sevdikleri{padding:100px 0;background:var(--bg2);}
+.loves-intro{max-width:760px;margin:0 auto 60px;background:rgba(76,175,111,0.04);border:1px solid var(--border);border-radius:16px;padding:30px 38px;text-align:center;}
+.loves-intro p{color:var(--text-m);font-size:0.95rem;line-height:1.9;}
+.loves-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;}
+.love-card{background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:var(--r2);padding:32px 28px;transition:all 0.35s;position:relative;overflow:hidden;}
+.love-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:0;transition:opacity 0.3s;}
+.love-card:hover{transform:translateY(-5px);border-color:var(--border2);box-shadow:0 20px 50px rgba(0,0,0,0.4);}
+.love-card:hover::after{opacity:1;}
+.love-icon{font-size:2.4rem;margin-bottom:16px;display:block;}
+.love-card h3{font-family:'Cinzel Decorative',serif;font-size:0.87rem;color:var(--green-l);margin-bottom:12px;}
+.love-card p{color:var(--text-m);font-size:0.88rem;line-height:1.9;}
+.love-card .src{margin-top:10px;font-size:0.75rem;color:var(--green-d);font-style:italic;}
+
+/* ============ MUCİZELER ============ */
+#mucizeler{padding:100px 0;background:linear-gradient(180deg,var(--bg3),var(--bg2));}
+.mir-block{margin-bottom:90px;display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;}
+.mir-block:nth-child(even){direction:rtl;}
+.mir-block:nth-child(even)>*{direction:ltr;}
+.mir-num{font-family:'Cinzel Decorative',serif;font-size:5rem;color:rgba(76,175,111,0.1);line-height:1;margin-bottom:-18px;font-weight:700;}
+.mir-tag{display:inline-block;font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,0.3);padding:3px 12px;border-radius:12px;margin-bottom:10px;}
+.mir-body h3{font-family:'Cinzel Decorative',serif;font-size:clamp(1.1rem,2.5vw,1.6rem);color:var(--text);margin-bottom:16px;line-height:1.3;}
+.mir-body p{color:var(--text-m);font-size:0.9rem;line-height:1.95;margin-bottom:13px;}
+.mir-body .qbox{background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.18);border-radius:10px;padding:16px 20px;margin:14px 0;}
+.mir-body .qbox .ar{font-family:'Amiri',serif;font-size:1.3rem;color:var(--gold-l);direction:rtl;line-height:2.1;margin-bottom:7px;}
+.mir-body .qbox .tr{font-size:0.84rem;color:var(--text-m);font-style:italic;line-height:1.7;}
+.mir-body .qbox .ref{margin-top:7px;font-size:0.71rem;color:var(--gold-d);}
+.mir-body .dbox{background:rgba(76,175,111,0.05);border-left:3px solid var(--green);padding:13px 16px;border-radius:0 10px 10px 0;font-size:0.86rem;color:var(--text-m);line-height:1.85;margin-bottom:12px;}
+.mir-vis{position:relative;}
+.mir-art{border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:0 16px 56px rgba(0,0,0,0.6);position:sticky;top:80px;}
+.mir-art img{width:100%;height:420px;object-fit:cover;filter:sepia(15%) saturate(0.8) hue-rotate(80deg);display:block;}
+.mir-placeholder{height:420px;background:radial-gradient(ellipse at 40% 40%,rgba(76,175,111,0.16),rgba(5,14,7,0.96));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;}
+.mir-placeholder .bico{font-size:5rem;filter:drop-shadow(0 0 20px rgba(76,175,111,0.4));}
+.mir-placeholder .cap{font-family:'Amiri',serif;font-size:1.15rem;color:var(--green);text-align:center;padding:0 32px;line-height:1.8;}
+.mir-placeholder .cap-s{font-size:0.78rem;color:var(--text-s);font-style:italic;}
+.mir-sep{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin-bottom:90px;}
+
+/* ============ HADİSLER ============ */
+#hadisler{padding:100px 0;background:var(--bg3);}
+.hadis-filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:40px;}
+.hf-btn{background:var(--card);border:1px solid var(--border);color:var(--text-s);font-family:'Crimson Pro',serif;font-size:0.82rem;padding:7px 18px;border-radius:20px;cursor:pointer;transition:all 0.2s;}
+.hf-btn:hover,.hf-btn.active{background:rgba(76,175,111,0.12);border-color:var(--green);color:var(--green-l);}
+.hadis-count{text-align:center;font-size:0.8rem;color:var(--text-s);margin-bottom:30px;}
+.hadis-count span{color:var(--green);font-weight:600;}
+.hadis-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;}
+.hadis-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px 20px;transition:all 0.3s;position:relative;}
+.hadis-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.hadis-card .hc-ar{font-family:'Amiri',serif;font-size:1.25rem;color:var(--gold-l);direction:rtl;line-height:2;margin-bottom:10px;display:block;}
+.hadis-card .hc-text{font-size:0.88rem;color:var(--text-m);line-height:1.85;margin-bottom:10px;font-style:italic;}
+.hadis-card .hc-ref{font-size:0.72rem;color:var(--text-s);}
+.hadis-card .hc-cat{position:absolute;top:12px;right:12px;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;background:rgba(76,175,111,0.1);border:1px solid var(--border);color:var(--green);padding:2px 8px;border-radius:10px;}
+.hadis-card.hidden{display:none;}
+
+/* ============ SIFATLAR (Ahlak) ============ */
+#sifat{padding:100px 0;background:var(--bg2);}
+.sifat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
+.sifat-card{background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:var(--r);padding:28px 24px;text-align:center;transition:all 0.3s;}
+.sifat-card:hover{border-color:var(--border2);transform:translateY(-3px);}
+.sifat-icon{font-size:2rem;margin-bottom:12px;display:block;}
+.sifat-card h4{font-family:'Cinzel Decorative',serif;font-size:0.82rem;color:var(--green);margin-bottom:10px;}
+.sifat-card p{font-size:0.85rem;color:var(--text-m);line-height:1.8;}
+
+/* ============ GERİ DÖNÜŞ ============ */
+#donus{padding:100px 0;background:linear-gradient(180deg,var(--bg3),var(--bg));position:relative;overflow:hidden;}
+#donus::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;border-radius:50%;background:radial-gradient(ellipse,rgba(76,175,111,0.05),transparent 70%);pointer-events:none;}
+.donus-intro{max-width:800px;margin:0 auto 80px;text-align:center;}
+.donus-intro .big-ar{font-family:'Amiri',serif;font-size:clamp(1.3rem,3vw,1.9rem);color:var(--gold-l);direction:rtl;line-height:2.3;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.2);border-radius:12px;padding:18px 28px;margin-bottom:16px;}
+.donus-intro p{color:var(--text-m);font-size:0.95rem;line-height:1.9;margin-bottom:8px;}
+.donus-tl{position:relative;max-width:880px;margin:0 auto;}
+.donus-tl::before{content:'';position:absolute;left:28px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--green),var(--gold),var(--green));}
+.dt-item{display:flex;gap:30px;margin-bottom:50px;padding-left:4px;}
+.dt-dot-col{flex-shrink:0;width:56px;display:flex;flex-direction:column;align-items:center;padding-top:6px;}
+.dt-dot{width:20px;height:20px;border-radius:50%;background:var(--green);border:3px solid var(--bg);box-shadow:0 0 14px rgba(76,175,111,0.6);}
+.dt-dot.gold{background:var(--gold);box-shadow:0 0 16px rgba(201,168,76,0.7);}
+.dt-body{flex:1;background:rgba(12,31,19,0.7);border:1px solid var(--border);border-radius:var(--r);padding:24px 28px;}
+.dt-body.hl{border-color:rgba(201,168,76,0.25);background:rgba(201,168,76,0.04);}
+.dt-body h3{font-family:'Cinzel Decorative',serif;font-size:0.92rem;color:var(--text);margin-bottom:11px;display:flex;align-items:baseline;gap:10px;}
+.dt-body h3 .n{color:var(--green);font-family:'Crimson Pro',serif;font-weight:600;font-size:1.1rem;}
+.dt-body h3 .n.g{color:var(--gold);}
+.dt-body p{color:var(--text-m);font-size:0.88rem;line-height:1.9;margin-bottom:9px;}
+.dt-body p:last-child{margin-bottom:0;}
+.dt-body .had{background:rgba(76,175,111,0.05);border-left:2px solid var(--green);padding:9px 14px;border-radius:0 8px 8px 0;font-size:0.82rem;color:#8dd9aa;font-style:italic;line-height:1.75;margin-top:10px;}
+.dt-body.hl .had{border-left-color:var(--gold);color:#d4bc7a;background:rgba(201,168,76,0.04);}
+
+/* ============ VEFAT ============ */
+#vefat{padding:100px 0;background:var(--bg2);}
+.vefat-box{max-width:780px;margin:0 auto 50px;background:linear-gradient(135deg,rgba(201,168,76,0.06),rgba(12,31,19,0.9));border:1px solid rgba(201,168,76,0.2);border-radius:20px;padding:40px 48px;text-align:center;}
+.vefat-box .big-q{font-family:'Amiri',serif;font-size:clamp(1.2rem,3vw,1.7rem);color:var(--gold-l);direction:rtl;line-height:2.2;margin-bottom:14px;}
+.vefat-box p{color:var(--text-m);font-size:0.95rem;line-height:1.9;margin-bottom:10px;}
+.vefat-box .attr{font-size:0.78rem;color:var(--gold-d);font-style:italic;}
+.vefat-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-top:50px;}
+.vst{text-align:center;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px 36px;}
+.vst .n{font-family:'Cinzel Decorative',serif;font-size:2.2rem;color:var(--green);display:block;}
+.vst .l{font-size:0.68rem;color:var(--text-s);letter-spacing:0.2em;text-transform:uppercase;display:block;margin-top:6px;}
+
+/* ============ FOOTER ============ */
+footer{background:#020a04;border-top:1px solid var(--border);padding:54px 24px;text-align:center;}
+.ft-ar{font-family:'Amiri',serif;font-size:1.9rem;color:var(--gold);direction:rtl;margin-bottom:14px;}
+footer p{color:var(--text-s);font-size:0.84rem;line-height:1.9;max-width:560px;margin:0 auto 6px;font-style:italic;}
+.ft-src{margin-top:26px;font-size:0.68rem;color:rgba(90,138,106,0.4);}
+
+/* ============ ANIMS ============ */
+@keyframes fd{from{opacity:0;transform:translateY(-18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fu{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+.rev{opacity:0;transform:translateY(20px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.rev.v{opacity:1;transform:translateY(0);}
+.rev-l{opacity:0;transform:translateX(-20px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.rev-l.v{opacity:1;transform:translateX(0);}
+.rev-r{opacity:0;transform:translateX(20px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.rev-r.v{opacity:1;transform:translateX(0);}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:800px){
+  .tl-line{left:18px;}
+  .tl-item,.tl-item.flip{grid-template-columns:36px 1fr;grid-template-rows:auto auto;}
+  .tl-item .tl-side-l,.tl-item.flip .tl-side-l,.tl-item .tl-side-r,.tl-item.flip .tl-side-r{grid-column:2;grid-row:1;padding:0 0 0 14px;text-align:left;}
+  .tl-item .tl-mid,.tl-item.flip .tl-mid{grid-column:1;grid-row:1;}
+  .tl-item.img-row .tl-side-r,.tl-item.flip.img-row .tl-side-l{grid-column:1/-1;grid-row:2;padding:14px 0 0;}
+  .tl-item .tl-card .ayah,.tl-item.flip .tl-card .ayah{border-left:3px solid var(--gold);border-right:none;border-radius:0 8px 8px 0;}
+  .mir-block,.mir-block:nth-child(even){grid-template-columns:1fr;direction:ltr;}
+  .mir-art{position:static;}
+  .ozet-grid{grid-template-columns:1fr;}
+  .stat-item{padding:18px 20px;}
+  .nav-wrap{height:auto;padding:10px 16px;}
+}
+</style>
+</head>
+<body>
+<canvas id="bg-c"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Jerusalem-2013%282%29.jpg/1280px-Jerusalem-2013%282%29.jpg" alt="Kudüs">
+  </div>
+  <div class="hero-veil"></div>
+  <div class="hero-inner">
+    <p class="hero-ar">عيسى ابن مريم عليه السلام</p>
+    <h1 class="hero-title">Hz. İsa (a.s.)</h1>
+    <p class="hero-sub">Allah'ın kulu, Meryem'in oğlu, Mesih — İsrailoğullarına gönderilen peygamber</p>
+    <p class="hero-dates">Filistin · Yaklaşık M.S. 1 · Diri olarak göğe yükseltildi</p>
+    <div class="hero-ayah">
+      <p class="ar">إِنَّمَا الْمَسِيحُ عِيسَى ابْنُ مَرْيَمَ رَسُولُ اللَّهِ وَكَلِمَتُهُ أَلْقَاهَا إِلَىٰ مَرْيَمَ وَرُوحٌ مِّنْهُ</p>
+      <p class="tr">"Mesih İsa b. Meryem, yalnızca Allah'ın elçisi ve Meryem'e ilka ettiği kelimesi ve O'ndan bir ruhtur." (Nisa, 171)</p>
+    </div>
+  </div>
+  <div class="scroll-hint">Keşfet<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><span class="stat-num">7+</span><span class="stat-label">Büyük Mucize</span></div>
+    <div class="stat-item"><span class="stat-num">25</span><span class="stat-label">Kur'an'da Adı Geçen Sure</span></div>
+    <div class="stat-item"><span class="stat-num">93</span><span class="stat-label">Kur'an'da Geçme Sayısı</span></div>
+    <div class="stat-item"><span class="stat-num">12</span><span class="stat-label">Havari</span></div>
+    <div class="stat-item"><span class="stat-num">9</span><span class="stat-label">Geri Dönüş Aşaması</span></div>
+    <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Lakabı / Sıfatı</span></div>
+    <div class="stat-item"><span class="stat-num">∞</span><span class="stat-label">Ona Duyulan Sevgi</span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-wrap">
+    <a href="#" class="nav-brand">Hz. İsa (a.s.)</a>
+    <div class="nav-links">
+      <a href="#ozet">Özet</a>
+      <a href="#hayat">Hayatı</a>
+      <a href="#sevdikleri">Sevdikleri</a>
+      <a href="#sifat">Ahlakı</a>
+      <a href="#mucizeler">Mucizeleri</a>
+      <a href="#hadisler">Hadisler</a>
+      <a href="#donus">Geri Dönüşü</a>
+      <a href="#vefat">Mirası</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ÖZET -->
+<section id="ozet">
+<div class="wrap">
+  <div class="sec-head rev">
+    <span class="sec-tag">Genel Bakış</span>
+    <h2>Hz. İsa <span>Kimdir?</span></h2>
+    <p>Kur'an-ı Kerim'de en çok anlatılan peygamberlerin başında gelen Hz. İsa'nın temel bilgileri</p>
+    <div class="divider"></div>
+  </div>
+  <div class="ozet-grid rev">
+    <div class="ozet-box">
+      <h3>📋 Temel Bilgiler</h3>
+      <table class="ozet-table">
+        <tr><td>Tam Adı</td><td>İsa b. Meryem el-Mesih</td></tr>
+        <tr><td>Annesi</td><td>Meryem bint İmrân — "Âlemlerin kadınlarına üstün kılınan"</td></tr>
+        <tr><td>Babası</td><td>Yok — Babasız, mucizevî doğuş (Allah'ın "Ol!" emriyle)</td></tr>
+        <tr><td>Büyükbabası</td><td>İmrân — Salih bir ailenin ferdi</td></tr>
+        <tr><td>Doğum Yeri</td><td>Beytüllahm (Bethlehem) yakını, Filistin</td></tr>
+        <tr><td>Büyüdüğü Yer</td><td>Nasıra (Nazareth), Filistin</td></tr>
+        <tr><td>Gönderildiği Toplum</td><td>İsrailoğulları</td></tr>
+        <tr><td>Kitabı</td><td>İncil (zamanla tahrif edilmiştir)</td></tr>
+        <tr><td>Destekçisi</td><td>Ruh'ul-Kudüs (Cebrail a.s.) ile desteklendi</td></tr>
+        <tr><td>Lakapları</td><td>Mesih, Kelimetullah, Ruhullah, İsa b. Meryem</td></tr>
+        <tr><td>Hayatının Sonu</td><td>Öldürülmedi — Allah tarafından diri olarak semaya yükseltildi</td></tr>
+        <tr><td>Günümüzdeki Durumu</td><td>İkinci semada, Yahya (a.s.) ile birlikte kıyameti bekliyor</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="ozet-ayah-block rev">
+        <div class="ar">إِنَّ مَثَلَ عِيسَىٰ عِندَ اللَّهِ كَمَثَلِ آدَمَ ۖ خَلَقَهُ مِن تُرَابٍ ثُمَّ قَالَ لَهُ كُن فَيَكُونُ</div>
+        <div class="tr">"Allah katında İsa'nın durumu, Âdem'in durumu gibidir: Onu topraktan yarattı; sonra 'Ol' dedi, o da oluverdi."</div>
+        <div class="ref">Âl-i İmrân, 59</div>
+      </div>
+      <div class="ozet-box">
+        <h3>🏷️ Lakap ve Sıfatları</h3>
+        <div class="ozet-names">
+          <span class="name-badge">El-Mesih</span>
+          <span class="name-badge">Kelimetullah</span>
+          <span class="name-badge">Ruh'ul-Kudüs ile Desteklenen</span>
+          <span class="name-badge">İsa b. Meryem</span>
+          <span class="name-badge">Resûlullah</span>
+          <span class="name-badge">Allah'ın Kulu</span>
+          <span class="name-badge">Nabi</span>
+          <span class="name-badge">Mübarek</span>
+        </div>
+        <br>
+        <h3>📍 Kur'an'daki Yeri</h3>
+        <p style="font-size:0.87rem;color:var(--text-m);line-height:1.9;margin-top:10px;">Hz. İsa, Kur'an'da ismiyle 25 farklı surede, 93 kez geçmektedir. Meryem Suresi, Âl-i İmrân Suresi, Nisa Suresi, Mâide Suresi ve Zuhruf Suresi onun hakkında en detaylı bilgileri içerir. Kur'an, Hz. İsa'ya büyük bir yer ayırmış; annesi Meryem ile birlikte İslam tarihinin en çok bahsedilen iki ismi arasında yer vermiştir.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- HAYAT -->
+<section id="hayat">
+<div class="wrap">
+  <div class="sec-head rev">
+    <span class="sec-tag">Tam Kronoloji</span>
+    <h2>Hz. İsa'nın <span>Detaylı Hayatı</span></h2>
+    <p>Meryem'in seçilişinden göğe yükselişe — Kur'an ve sahih hadisler ışığında, tüm evreleriyle</p>
+    <div class="divider"></div>
+  </div>
+  <div class="tl-wrap">
+    <div class="tl-line"></div>
+
+    <!-- 1 -->
+    <div class="tl-item rev">
+      <div class="tl-side-l">
+        <div class="tl-card">
+          <span class="label">Doğum Öncesi — Meryem'in Seçilişi</span>
+          <h3>İmrân'ın Kızı: Âlemlerin Kadınlarına Üstün Kılınan</h3>
+          <p>Meryem, İmrân'ın kızıydı. Annesi onu henüz rahimde iken Allah'a adadı: "Rabbim! Karnımdakini sana adadım, azat edilmiş olarak. Benden kabul et; şüphesiz sen işiten ve bilensin." Allah onu güzel bir kabul ile kabul etti; onu iyi bir şekilde yetiştirdi ve Zekeriyya'nın himayesine bıraktı.</p>
+          <p>Zekeriyya (a.s.) her namaz vakti Meryem'in yanına geldiğinde, onun yanında yiyecekler bulurdu. "Ey Meryem! Bu sana nereden?" diye sorduğunda, o: "Bu Allah katındandır; Allah dilediğini hesapsız rızıklandırır." derdi. Bu durum, onun Allah'ın özel bir ikramına mazhar kılındığının açık işaretiydi.</p>
+          <div class="ayah">"Melekler: 'Ey Meryem! Allah seni seçti, seni temizledi ve seni âlemlerin kadınlarına üstün kıldı.' demişti." (Âl-i İmrân, 42)</div>
+        </div>
+      </div>
+      <div class="tl-mid"><div class="tl-dot gold"></div></div>
+      <div class="tl-side-r">
+        <div class="tl-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Church_of_the_Annunciation_in_Nazareth_%282012%29.jpg/1280px-Church_of_the_Annunciation_in_Nazareth_%282012%29.jpg" alt="Nasıra"></div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="tl-item flip rev">
+      <div class="tl-side-r">
+        <div class="tl-img"><div class="tl-art"><div class="big">🕊️</div><small>Cebrail'in Müjdesi</small></div></div>
+      </div>
+      <div class="tl-mid"><div class="tl-dot"></div></div>
+      <div class="tl-side-l">
+        <div class="tl-card">
+          <span class="label">Müjde</span>
+          <h3>Cebrail'in Gelişi: "Sana Temiz Bir Çocuk Bağışlayacağım"</h3>
+          <p>Bir gün Hz. Meryem ailesinden uzaklaşarak doğuya çekildi; kendini perdeleyerek insanlardan soyutlandı. O anda Allah ona Cebrail'i gönderdi. Cebrail, tam bir insan görünümünde belirdi. Hz. Meryem irkildi ve "Senden Rahman'a sığınırım! Eğer Allah'tan korkuyorsan çekil git!" dedi.</p>
+          <p>Cebrail: "Ben yalnızca Rabbinin elçisiyim; sana temiz bir çocuk bağışlamak için geldim." dedi. Hz. Meryem: "Bana hiçbir insan dokunmamışken, iffetsiz de değilken nasıl çocuğum olabilir?" diye sordu. Cebrail: "Bu böyledir. Rabbin dedi ki: Bu bana kolaydır. Onu insanlara bir ayet ve bizden bir rahmet kılalım. Bu, hükmolunmuş bir iştir." dedi.</p>
+          <p>Hz. Meryem Allah'ın iradesine teslim oldu ve Allah'ın emriyle İsa (a.s.) ona ruh üflenmiş olarak rahmine düştü. Bu, babasız gerçekleşen ilahi bir yaratılıştı.</p>
+          <div class="ayah">"Allah o çocuğu insanlara bir ayet ve kendinden bir rahmet kılmak istedi. Bu, hükmolunmuş bir buyruğun gerçekleşmesidir." (Meryem, 21)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="tl-item rev">
+      <div class="tl-side-l">
+        <div class="tl-card">
+          <span class="label">Doğum</span>
+          <h3>Hurma Ağacının Dibinde Mucizevî Doğuş</h3>
+          <p>Hamilelik süresi dolunca Hz. Meryem, doğum sancılarını hissederek bir hurma ağacının dibine sığındı. Büyük bir sıkıntı içinde: "Ah! Keşke bundan önce ölseydim de büsbütün unutulup gitseydim!" dedi. O zor anda Allah onu teselli etti.</p>
+          <p>Aşağıdan bir ses geldi: "Üzülme! Rabbin alt tarafında bir su arkı yarattı. Hurma dalını kendine doğru silkele, üzerine taze, olgun hurmalar düşsün. Ye, iç, gözün aydın olsun." Kış ortasında hurma dökülüyor, çorak yerde su akıyordu — iki ayrı mucize.</p>
+          <p>Hz. Meryem oğlunu kucağına alarak kavmine döndü. Kavim onu suçladığında, Hz. Meryem beşikteki oğluna işaret etti. "Beşikteki bir çocukla nasıl konuşabiliriz?" diyenlere bebek İsa cevap verdi ve tarih boyunca bilinecek o sözleri söyledi.</p>
+          <div class="ayah">"Hurma dalını kendine doğru salla; üzerine taze, olgun hurmalar düşsün." (Meryem, 25)</div>
+        </div>
+      </div>
+      <div class="tl-mid"><div class="tl-dot gold"></div></div>
+      <div class="tl-side-r">
+        <div class="tl-img"><div class="tl-art"><div class="big">⭐</div><small>Beytüllahm — Doğum Yeri</small></div></div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="tl-item flip rev">
+      <div class="tl-side-r">
+        <div class="tl-img"><div class="tl-art"><div class="big">🗣️</div><small>Beşikte Konuşma</small></div></div>
+      </div>
+      <div class="tl-mid"><div class="tl-dot"></div></div>
+      <div class="tl-side-l">
+        <div class="tl-card">
+          <span class="label">İlk Mucize</span>
+          <h3>Beşikte Konuşma: Tarihin En Şaşırtıcı Anı</h3>
+          <p>Kavim Meryem'e: "Ey Meryem! Gerçekten sen büyük bir şey yaptın! Ey Hârûn'un kız kardeşi! Senin baban kötü bir adam değildi, annen de iffetsiz değildi." dedi. Hz. Meryem yalnızca oğluna işaret etti. "Beşikteki çocukla nasıl konuşabiliriz?" diyenlere bebek İsa şöyle dedi:</p>
+          <p><em>"Ben Allah'ın kuluyum. Bana kitap verdi ve beni peygamber kıldı. Nerede olursam olayım beni mübarek kıldı; yaşadığım sürece namaz kılmamı ve zekât vermemi emretti. Beni anneme itaatkâr kıldı; beni zorba ve mutsuz biri yapmadı. Doğduğum gün, öleceğim gün ve diri olarak kaldırılacağım gün selam üzerimdedir."</em></p>
+          <p>Bu konuşma yalnızca bir mucize değil, aynı zamanda İslam akidesinin özet beyanıdır: "Ben Allah'ın kuluyum." Sonraki asırların sapkın iddialarına karşı en güçlü cevap, Hz. İsa'nın kendi ağzından, doğduğu gün söylenmiştir.</p>
+          <div class="ayah">"Dedi ki: Ben Allah'ın kuluyum. Bana kitap verdi ve beni peygamber kıldı." (Meryem, 30)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="tl-item rev">
+      <div class="tl-side-l">
+        <div class="tl-card">
+          <span class="label">Gençlik — Nasıra'da Büyüyüş</span>
+          <h3>Annesiyle Birlikte: Tevrat'ı Öğrenmek ve Hikmete Erişmek</h3>
+          <p>Hz. İsa, annesi Meryem ile birlikte Nasıra'da büyüdü. Allah onlara "yüksek, emin ve akarsuyu olan bir yer"de ikametgah nasip etti. Küçük yaşlardan itibaren büyük bir zühd ve takvâ içinde yaşadı. Allah ona yazmayı, hikmeti, Tevrat'ı ve İncil'i öğretti.</p>
+          <p>Dönemin Yahudi âlimleri, genç İsa'nın derin kavrayışı ve sorularından şaşkınlığa düştüler. Tevrat'ı hem lafzıyla hem ruhuyla anlıyordu; bu onun Allah tarafından özel bir biçimde yetiştirildiğinin göstergesiydi. Kur'an onun annesiyle ilişkisini özellikle vurgular: "Beni anneme itaatkâr kıldı."</p>
+          <p>Hz. Peygamber (s.a.v.) onu şöyle tarif etmiştir: "Dünyadan en az nasip alan peygamber." Kışın yün, yazın bitkiden elbise giyerdi. Uyku sermayesi toprak, yastığı taştı. Başını yaslamak için bir ev edinmedi.</p>
+          <div class="ayah">"Meryem oğlunu ve annesini âyet kıldık; onları yüksek, emin ve akarsuyu olan bir yerde ikamete kavuşturduk." (Mü'minûn, 50)</div>
+        </div>
+      </div>
+      <div class="tl-mid"><div class="tl-dot"></div></div>
+      <div class="tl-side-r">
+        <div class="tl-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Nazareth_Old_City.jpg/1280px-Nazareth_Old_City.jpg" alt="Nasıra"></div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="tl-item flip rev">
+      <div class="tl-side-r">
+        <div class="tl-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Nazareth_Basilica_of_the_Annunciation.jpg/1280px-Nazareth_Basilica_of_the_Annunciation.jpg" alt="Nasıra Kilisesi"></div>
+      </div>
+      <div class="tl-mid"><div class="tl-dot gold"></div></div>
+      <div class="tl-side-l">
+        <div class="tl-card">
+          <span class="label">Peygamberlik Başlangıcı</span>
+          <h3>İsrailoğullarına Gönderilişi ve İncil</h3>
+          <p>Allah, Hz. İsa'yı İsrailoğullarına peygamber olarak gönderdi. Görevi hem Tevrat'ı teyit etmek hem de zamanla tahrif edilmiş anlayışları düzeltmek, Allah'ın birliğini yeniden tesis etmekti. Ona İncil verildi; İncil asıl haliyle tevhidi, adaleti ve ahlakı öğretiyordu.</p>
+          <p>Hz. İsa tebliğine şöyle başladı: "Ben size Rabbinizden bir delil getirdim: Ben çamurdan kuş şeklinde bir şey yapar, ona üflerim ve Allah'ın izniyle kuş olur. Körü iyileştiririm, alacalıyı tedavi ederim, ölüleri diriltirim ve evlerinizde ne yiyip ne depoladığınızı size haber veririm. Bana inanıyorsanız bunlar sizin için yeter."</p>
+          <div class="ayah">"Ben İsrailoğullarına elçi olarak gönderildim." (Âl-i İmrân, 49)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="tl-item rev">
+      <div class="tl-side-l">
+        <div class="tl-card">
+          <span class="label">Havariler</span>
+          <h3>On İki Sadık Dost: Allah'ın Yardımcıları</h3>
+          <p>Hz. İsa: "Allah uğrunda benim yardımcılarım kim?" diye sorduğunda, seçkin bir topluluk öne çıktı ve "Biz Allah'ın yardımcılarıyız; Allah'a inandık, şahit ol ki biz Müslümanlarız." dedi. Bunlar "havariler" olarak tarihe geçti. Sayıları on iki idi.</p>
+          <p>Havariler Hz. İsa'nın tüm büyük mucizelerine şahit oldular, onunla birlikte İsrailoğulları'nın köylerine seyahat ettiler, İncil'in mesajını yaydılar. Onlar için Hz. İsa dua etti: "Allah'ım! Bunları bizim lehimize şahit olarak kaydet."</p>
+          <p>Ancak içlerinden Yehuda adlı biri Yahudilere ihbar etmeye kalkıştı. Allah Hz. İsa'yı bu ihanetten korudu. Kur'an, havarilerin samimi bağlılığını övmekte; Hristiyan kaynaklarının havariler hakkında anlattığı pek çok olumsuz hikayeden farklı bir tablo çizmektedir.</p>
+          <div class="ayah">"Havariler dediler ki: Biz Allah'ın yardımcılarıyız. Allah'a inandık, şahit ol ki biz Müslümanlarız." (Âl-i İmrân, 52)</div>
+        </div>
+      </div>
+      <div class="tl-mid"><div class="tl-dot"></div></div>
+      <div class="tl-side-r">
+        <div class="tl-img"><div class="tl-art"><div class="big">👥</div><small>On İki Havari</small></div></div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="tl-item flip rev">
+      <div class="tl-side-r">
+        <div class="tl-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Jerusalem_BW_14.JPG/1280px-Jerusalem_BW_14.JPG" alt="Kudüs"></div>
+      </div>
+      <div class="tl-mid"><div class="tl-dot"></div></div>
+      <div class="tl-side-l">
+        <div class="tl-card">
+          <span class="label">Tebliğ</span>
+          <h3>Mesajı, Yöntemi ve Yahudi Din Adamlarıyla Mücadelesi</h3>
+          <p>Hz. İsa'nın tebliğinin özü tevhiddi: "Ben size Rabbinizden bir delil getirdim. Allah benim de Rabbim, sizin de Rabbinizdir; O'na ibadet edin, işte dosdoğru yol budur." Hiçbir zaman "Ben Allah'ım, bana ibadet edin" demedi — aksine her fırsatta yalnızca Allah'ın kulu olduğunu vurguladı.</p>
+          <p>Muhaliflerine karşı sakin ve sabırlıydı; fiziksel güç değil delil ve burhan kullandı. Yoksulları, günahkârları ve toplum dışlanmışları kucakladı. Leprali hastaları kaçınmak bir yana, onlara özellikle yaklaştı. Kadınlara ve çocuklara değer verdi.</p>
+          <p>Yahudi din adamları onu tehdit olarak gördü. Otoritelerini sarsıyordu. Mucizelerini inkâr edemeyen bir kısım onu "büyücülük"le suçladı. Tuzaklar kurdular, sahte tanıklar buldular ve onu mahkûm ettirmeye çalıştılar.</p>
+          <div class="ayah">"Ve: Allah benim de Rabbim, sizin de Rabbinizdir; O'na ibadet edin, işte dosdoğru yoldur, demişti." (Zuhruf, 64)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="tl-item rev">
+      <div class="tl-side-l">
+        <div class="tl-card">
+          <span class="label">Komplo ve Allah'ın Koruması</span>
+          <h3>Tuzak, İhbar ve Mucizevî Kurtuluş</h3>
+          <p>Yahudi din adamları ve onlara alet olan kişiler, Hz. İsa'yı yakalayıp çarmıha germeye ya da öldürmeye karar verdi. İçlerinden biri (rivayetlere göre Yehuda) onu ihbar etti. Bulunduğu yere baskın düzenlendi.</p>
+          <p>İşte o kritik anda Allah müdahale etti. Hz. İsa'nın yerine başkası benzetildi; o kişi ele geçirilerek çarmıha gerildi. Yahudiler gerçekte Hz. İsa'yı çarmıha gerdiklerini zannettiler. Hristiyanlar da onun çarmıha gerildiğine inandı — ama bu, Allah'ın onlara gösterilmesine izin verdiği yanılsamaydı.</p>
+          <p>Kur'an bu hakikati net biçimde açıklar: "Onu kesinlikle öldürmediler ve kesinlikle çarmıha germediler. Fakat olay onlara öyle gösterildi." Bu, Allah'ın en sevdiği elçilerinden birini korumasının en çarpıcı örneğidir.</p>
+          <div class="ayah">"Onlar bir tuzak kurdu, Allah da bir karşılık verdi. Allah, karşılık verenlerin en hayırlısıdır." (Âl-i İmrân, 54)</div>
+        </div>
+      </div>
+      <div class="tl-mid"><div class="tl-dot"></div></div>
+      <div class="tl-side-r">
+        <div class="tl-img"><div class="tl-art"><div class="big">⚡</div><small>Allah'ın Koruması</small></div></div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="tl-item flip rev">
+      <div class="tl-side-r">
+        <div class="tl-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Jerusalem_Dome_of_the_rock_BW_14.JPG/1280px-Jerusalem_Dome_of_the_rock_BW_14.JPG" alt="Kudüs"></div>
+      </div>
+      <div class="tl-mid"><div class="tl-dot gold"></div></div>
+      <div class="tl-side-l">
+        <div class="tl-card">
+          <span class="label">Ref' — Göğe Yükseliş</span>
+          <h3>Allah Tarafından Diri Olarak Semaya Kaldırılış</h3>
+          <p>Allah, Hz. İsa'yı o kritik andan kurtarıp diri ve bedeniyle birlikte semaya yükseltti. Kur'an: "Hayır, Allah onu kendine yükseltti. Allah Azîz'dir, Hakîm'dir." (Nisa, 158) buyurur. Bu, ölümden sonra diriliş değil; diri olarak, bedeniyle semaya yükseliştir.</p>
+          <p>Hz. Peygamber (s.a.v.) Mirac'ta ikinci semada Yahya (a.s.) ile birlikte Hz. İsa'yı gördü. Onları selam vererek tanıdı. Bu, Hz. İsa'nın hâlâ diri olduğunun en güçlü delillerindendir. Hz. İsa şu an Allah'ın belirlediği vakti beklemekte, kıyametten önce yeniden yeryüzüne inecektir.</p>
+          <p>Bu yükseliş yaklaşık 2000 yıl öncesine aittir. Ve o gün geldiğinde Hz. İsa yere inecek, İslam şeriatıyla hükmedecek ve görevini tamamlayacaktır.</p>
+          <div class="ayah">"Hayır, Allah onu kendine yükseltti. Allah Azîz'dir, Hakîm'dir." (Nisa, 158)</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- SEVDİKLERİ -->
+<section id="sevdikleri">
+<div class="wrap">
+  <div class="sec-head rev">
+    <span class="sec-tag">Kişilik ve Yaşam Tarzı</span>
+    <h2>Hz. İsa'nın <span>Sevdikleri</span> ve <span class="g">Hayat Tarzı</span></h2>
+    <p>Kur'an ve hadis kaynaklarından öğrendiğimiz; Hz. İsa'nın sevdiği şeyler ve yaşam anlayışı</p>
+    <div class="divider"></div>
+  </div>
+  <div class="loves-intro rev">
+    <p>Hz. Peygamber (s.a.v.) Hz. İsa'yı şöyle tarif etmiştir: <em>"Dünyadan en az bağlı olan peygamber. Kışın yün, yazın bitkiden elbise giyerdi. Uyku sermayesi toprak, yastığı taştı; kandil aya dayanır, barınak yeryüzüydü. Sabahleyin tek yiyeceği olurdu; onu doğu ve batının hangi sakinleriyle paylaşacağını düşünmezdi."</em> (İbn Mâce, Zühd)</p>
+  </div>
+  <div class="loves-grid">
+    <div class="love-card rev">
+      <span class="love-icon">🤲</span>
+      <h3>İbadet ve Allah'a Yakınlık</h3>
+      <p>Hz. İsa'nın en büyük sevgisi Allah'a ibadetti. Devamlı namaz kılar, oruç tutar, dua ederdi. Bunu en güzel ifadeyle beşikte dile getirdi: "Yaşadığım sürece namaz kılmamı ve zekât vermemi emretti." Allah'a huşu içinde boyun eğmek onun en temel özelliğiydi. Hz. Peygamber Mirac'ta onu namaz kılarken gördü.</p>
+      <p class="src">Kaynak: Meryem 31, Buhârî — Mirâc Hadisi</p>
+    </div>
+    <div class="love-card rev">
+      <span class="love-icon">🚶</span>
+      <h3>Seyahat ve Yeryüzünde Dolaşmak</h3>
+      <p>Hz. İsa'nın en belirgin özelliklerinden biri sürekli yeryüzünde dolaşmasıydı. Sabit bir ikametgahı yoktu; şehirden şehire geçer, insanlara tebliğ eder, muhtaçlara yardım ederdi. "Başını yaslamak için evi" olmayan bir peygamberdi. Bu gezgin hayat, dünyaya ilgisizliğin ve Allah'a tevekkülün canlı örneğiydi.</p>
+      <p class="src">Kaynak: Tirmizî — Zühd Bölümü</p>
+    </div>
+    <div class="love-card rev">
+      <span class="love-icon">❤️</span>
+      <h3>Annesine Derin Saygı</h3>
+      <p>Hz. İsa annesine karşı son derece saygılı ve bağlıydı: "Beni anneme itaatkâr kıldı; beni zorba ve mutsuz biri yapmadı." Bu sözleri bizzat beşikte söyledi. Hz. Meryem hayatı boyunca Hz. İsa ile birlikte hareket etti, zorluklarını paylaştı. Allah Kur'an'da anne-oğul bu birlikteliğini ve ortak güçlüklerini özellikle vurgular.</p>
+      <p class="src">Kaynak: Meryem 32, Mâide 110</p>
+    </div>
+    <div class="love-card rev">
+      <span class="love-icon">🧑‍🤝‍🧑</span>
+      <h3>Yoksulları ve Dışlanmışları Sevmesi</h3>
+      <p>Hz. İsa, toplumun kenar köşelerine itilmiş insanlara özel ilgi gösterdi. Cüzzamlı hastaları iyileştirdi — ki bunlar o dönemde "dokunulmaz" sayılırdı. Körlere, sağırlara, fakirlere, günahkârlara yaklaştı. Hiçbir zaman zenginlerin salonlarında oturmayı tercih etmedi. Bu özellik, tebliğinin en çekici yönüydü.</p>
+      <p class="src">Kaynak: Âl-i İmrân 49, Mâide 110</p>
+    </div>
+    <div class="love-card rev">
+      <span class="love-icon">🌿</span>
+      <h3>Zühd ve Sadelik</h3>
+      <p>Hz. İsa para biriktirmez, mal edinmez, geleceği için endişelenmezdi. Hz. Peygamber'in tarifiyle: "Kışın yün, yazın bitkiden elbise giyerdi; uyku sermayesi toprak, yastığı taştı." Bu zühd anlayışı; tevekkülün, Allah'a güvenin ve dünya-ahiret dengesinin en güzel modeliydi. Havarilerini de aynı ruhla yetiştirdi.</p>
+      <p class="src">Kaynak: İbn Mâce — Zühd, Hz. Peygamber'in hadisleri</p>
+    </div>
+    <div class="love-card rev">
+      <span class="love-icon">🕊️</span>
+      <h3>Barış ve Affetme</h3>
+      <p>Hz. İsa barış ve affetme peygamberiydi. Tâif'te taşlanan Hz. Peygamber'in duasına benzer şekilde, kendisine zulmedenlere beddua etmedi. Havarilerine düşmanlara karşı sabır ve delil ile davranmayı öğretti. Kur'an'da havarilerin inkar edenlere karşı sabırla mücadele ettiği bildirilir; fiziksel şiddet hiç başvurmadıkları bir yöntemdi.</p>
+      <p class="src">Kaynak: Buhârî — Enbiyâ Bölümü</p>
+    </div>
+    <div class="love-card rev">
+      <span class="love-icon">🌙</span>
+      <h3>Gece İbadeti ve Teheccüd</h3>
+      <p>Hz. İsa geceleri uzun süre ibadet eder, gece namazı kılardı. "Yaşadığım sürece namaz kılmamı emretti" ifadesi bu devamlılığı yansıtır. Allah'a yakın olmak için geceleri fırsat bildi. Hz. Peygamber Mirac'ta onu ikinci semada ibadetle meşgul gördü; bu, onun gökteki halinin de ibadet üzerine olduğunu göstermektedir.</p>
+      <p class="src">Kaynak: Buhârî, Mirac Hadisleri</p>
+    </div>
+    <div class="love-card rev">
+      <span class="love-icon">🍯</span>
+      <h3>Sadelik İçinde Şükür</h3>
+      <p>Az ile yetinmeyi ve şükretmeyi severdi. Hz. İsa için yemek bir zevk değil, bir ibadet vesilesiydi. Gökten sofra indirildiğinde dua etmesi, her nimetin Allah'tan bilinmesi gerektiğinin canlı örneğiydi. Şükrü dilden değil, yaşantısından gösterirdi; azla yetinmek onun için bir zorunluluk değil, bilinçli bir tercihti.</p>
+      <p class="src">Kaynak: Mâide 114-115</p>
+    </div>
+    <div class="love-card rev">
+      <span class="love-icon">⚖️</span>
+      <h3>Doğruluk ve İlke Sahibi Olmak</h3>
+      <p>Hz. İsa hiçbir baskıya boyun eğmedi. Din adamlarının ve halkın baskısı karşısında davasından zerre kadar taviz vermedi. Kıyamette Allah ona soracak: "Sen mi insanlara 'Beni ve annemi ilah edinin' dedin?" O şöyle cevap verecek: "Seni tenzih ederim! Hakkım olmayan şeyi söylemem benim için uygun olmaz." Bu, onun değişmez doğruluğunun ebedi beyanıdır.</p>
+      <p class="src">Kaynak: Mâide 116-117</p>
+    </div>
+    <div class="love-card rev">
+      <span class="love-icon">📿</span>
+      <h3>Dua ve Münacat</h3>
+      <p>Hz. İsa Allah'a sık sık yönelir, dua ve münacatta bulunurdu. Ölüleri diriltirken, gökten sofra isterken, mucize gösterirken hep önce Allah'a yöneldi. "Allah'ım Rabbimiz! Bize gökten bir sofra indir" duası Kur'an'da bize aktarılmıştır. Her mucizeden önce Allah'a dönen bir kul olarak, gücünün Allah'tan geldiğini hiç unutmadı.</p>
+      <p class="src">Kaynak: Mâide 114</p>
+    </div>
+    <div class="love-card rev">
+      <span class="love-icon">🌍</span>
+      <h3>Tebliğ Aşkı</h3>
+      <p>Hz. İsa insanlara hakikati anlatma aşkıyla yanıp tutuşurdu. Hastaları iyileştirmesi yalnızca şefkatten değil, aynı zamanda insanları Allah'a çekmek içindi. Her mucize, her konuşma, her yolculuk bu büyük amacın parçasıydı. İsrailoğullarının en inatçı kesimine rağmen tebliğden hiç vazgeçmedi.</p>
+      <p class="src">Kaynak: Âl-i İmrân 49-53</p>
+    </div>
+    <div class="love-card rev">
+      <span class="love-icon">👦</span>
+      <h3>Çocuklara ve Zayıflara Şefkat</h3>
+      <p>Hz. İsa çocuklara ve toplumun zayıf kesimlerine özel şefkat gösterdi. Havarilerini yetiştirirken onlara da bu anlayışı aşıladı. İnsanı insan yapan şeyin güç, servet veya soy değil; Allah'a yakınlık ve ahlak olduğunu bizzat hayatıyla gösterdi. En güçsüz insanlar onun en yakın dostları arasındaydı.</p>
+      <p class="src">Kaynak: Kur'an, Hz. İsa'nın hayatına dair bütüncül okuma</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SIFAT / AHLAK -->
+<section id="sifat">
+<div class="wrap">
+  <div class="sec-head rev">
+    <span class="sec-tag">Karakter ve Kişilik</span>
+    <h2>Hz. İsa'nın <span>Ahlakı</span> ve Sıfatları</h2>
+    <p>Kur'an'ın övdüğü özellikler ve Hz. Peygamber'in aktardığı sıfatlar</p>
+    <div class="divider"></div>
+  </div>
+  <div class="sifat-grid">
+    <div class="sifat-card rev"><span class="sifat-icon">👤</span><h4>Allah'ın Kulu</h4><p>Hz. İsa Allah'ın kulu ve elçisidir. O'nun oğlu değil, O'nun bir parçası değil — Allah'ın kulları arasında en seçkin olanıdır. Kur'an bunu net vurgular: "Ben Allah'ın kuluyum."</p></div>
+    <div class="sifat-card rev"><span class="sifat-icon">📖</span><h4>Kelimetullah</h4><p>Allah'ın "Ol!" kelimesiyle var edildiği için "Kelimetullah" (Allah'ın Kelimesi) olarak anılır. Bu sıfat, ona ilahi bir otorite vermez; aksine Allah'ın muhteşem yaratıcı gücünü yansıtır.</p></div>
+    <div class="sifat-card rev"><span class="sifat-icon">🕊️</span><h4>Ruh'ul-Kudüs ile Destekli</h4><p>Cebrail (a.s.) ona sürekli eşlik etti. Allah onu Ruh'ul-Kudüs ile kuvvetlendirdi. Bu destek, peygamberliği boyunca onun Allah'la bağının ne kadar güçlü olduğunu gösterir.</p></div>
+    <div class="sifat-card rev"><span class="sifat-icon">⚖️</span><h4>Mesih</h4><p>"Mesih İsa b. Meryem" olarak anılır. Mesih kelimesi; mesh ile arındırılmış, bereketli kılınmış anlamlarını taşır. Hem Allah'ın ona verdiği bir unvan hem de müminlerin onu tanıma biçimidir.</p></div>
+    <div class="sifat-card rev"><span class="sifat-icon">🌿</span><h4>Zühd ve Tevekkül</h4><p>Dünyaya en az bağlı peygamberdir. Mal biriktirmez, geleceği için endişelenmez, yalnızca Allah'a dayanırdı. Bu, onun ahiret inancının derinliğini ve Allah sevgisinin gücünü gösterir.</p></div>
+    <div class="sifat-card rev"><span class="sifat-icon">🌍</span><h4>Âhirzamanda Dönecek</h4><p>Kıyametten önce diri olarak yere inecek, İslam'la hükmedecek, Deccal'i öldürecektir. Bu İslam akidesinin ayrılmaz parçasıdır. O hem geçmişin hem geleceğin peygamberidir.</p></div>
+    <div class="sifat-card rev"><span class="sifat-icon">❤️</span><h4>Annesine İtaat</h4><p>"Beni anneme itaatkâr kıldı" — bu sözleri kendi ağzından beşikte söyledi. Annesi Hz. Meryem'e olan saygısı Kur'an'ın vurguladığı bir özelliktir.</p></div>
+    <div class="sifat-card rev"><span class="sifat-icon">💬</span><h4>Tevhid Elçisi</h4><p>Tüm mucizelere, tüm baskılara rağmen mesajı değişmedi: "Allah benim de Rabbim, sizin de Rabbinizdir; O'na ibadet edin." Bu kararlılık, onun peygamberlik görevinin özüdür.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- MUCİZELER -->
+<section id="mucizeler">
+<div class="wrap">
+  <div class="sec-head rev">
+    <span class="sec-tag">Allah'ın İzniyle</span>
+    <h2>Hz. İsa'nın <span>Mucizeleri</span></h2>
+    <p>Her mucize ayrı bölümde — Kur'an ayetleri, teolojik açıklama ve detaylı anlatımla</p>
+    <div class="divider"></div>
+  </div>
+
+  <!-- 1 -->
+  <div class="mir-block">
+    <div class="mir-body rev-l">
+      <div class="mir-num">01</div>
+      <span class="mir-tag">Meryem 29-33 · Âl-i İmrân 46</span>
+      <h3>Beşikte Konuşma</h3>
+      <p>Hz. İsa'nın ilk mucizesi, hayatın ilk günlerinde gerçekleşti. Henüz beşikte bir bebek iken, büyük baskı altındaki annesi Meryem'e destek olmak için Allah'ın izniyle konuştu. İnsanlık tarihinde hiçbir bebek böyle konuşmamıştır.</p>
+      <p>Kavim Hz. Meryem'i suçlayıp küçük düşürmeye çalışırken, beşikte yatan bebek tam anlamlı, eksiksiz cümleler kurarak konuştu. Sadece birkaç kelime değil; kimliğini, görevini ve geleceğini içeren kapsamlı bir açıklama yaptı.</p>
+      <div class="dbox"><strong>Ne söyledi?</strong> "Ben Allah'ın kuluyum. Bana kitap verdi ve beni peygamber kıldı. Nerede olursam olayım beni mübarek kıldı; yaşadığım sürece namaz kılmamı ve zekât vermemi emretti. Beni anneme itaatkâr kıldı; beni zorba ve mutsuz biri yapmadı. Doğduğum gün, öleceğim gün ve diri olarak kaldırılacağım gün selam üzerimdedir."</div>
+      <p>Bu konuşmada dikkat çekici olan, Hz. İsa'nın hemen "Ben Allah'ın kuluyum" diye başlamasıdır. Sonraki asırların sapkın iddialarına karşı en güçlü cevap, kendi ağzından doğum gününde söylenmiştir. Kur'an bu anı iki surede aktarmıştır: Meryem ve Âl-i İmrân.</p>
+      <div class="dbox"><strong>Teolojik önemi:</strong> Bu mucize hem olağanüstü (bebekken konuşmak) hem de öz-tanımlayıcıdır. Hz. İsa'nın "Allah'ın kulu" olduğunu hiçbir insan söylememiştir — bunu o kendisi söylemiştir, hem de ilk sözü olarak.</div>
+      <div class="qbox"><div class="ar">قَالَ إِنِّي عَبْدُ اللَّهِ آتَانِيَ الْكِتَابَ وَجَعَلَنِي نَبِيًّا</div><div class="tr">"Dedi ki: Ben Allah'ın kuluyum. Bana kitap verdi ve beni peygamber kıldı."</div><div class="ref">Meryem Suresi, 30</div></div>
+    </div>
+    <div class="mir-vis rev-r">
+      <div class="mir-art"><div class="mir-placeholder"><div class="bico">🗣️</div><div class="cap">Beşikte Konuşma<br>أنا عبد الله</div><div class="cap-s">İnsanlık tarihinin en şaşırtıcı anı</div></div></div>
+    </div>
+  </div>
+  <div class="mir-sep"></div>
+
+  <!-- 2 -->
+  <div class="mir-block">
+    <div class="mir-body rev-l">
+      <div class="mir-num">02</div>
+      <span class="mir-tag">Âl-i İmrân 49 · Mâide 110</span>
+      <h3>Çamurdan Kuş Yaratma</h3>
+      <p>Hz. İsa, tebliğinin başlarında gösterdiği mucizeler arasında en dikkat çekeni çamurdan bir kuş biçimi yapıp üzerine üflemesiydi. Allah'ın izniyle o çamur şekli gerçek bir kuşa dönüştü ve uçtu. Bu mucize, yaratma gücünün yalnızca Allah'a ait olduğunu hem gösteren hem de bir kul aracılığıyla vurgulayan bir olaydır.</p>
+      <p>Hz. İsa bu mucizeyi her zaman "Allah'ın izniyle" kaydıyla sundu. Kendisi yaratmıyordu; Allah'ın yaratmasına bir araç kılınıyordu. Bu ayrım, İslam'ın tevhid anlayışının merkezindedir.</p>
+      <div class="dbox"><strong>Hz. Âdem ile bağlantısı:</strong> Çamurdan yaratma, doğrudan Hz. Âdem'in yaratılışını çağrıştırır. "Allah katında İsa'nın durumu, Âdem'in durumu gibidir: Onu topraktan yarattı; sonra 'Ol' dedi, o da oluverdi." (Âl-i İmrân 59). Hz. İsa'nın babasız doğması gibi, Hz. Âdem de annesiz-babasız yaratılmıştı.</div>
+      <p>Hristiyanlar bu mucizeyi yanlış yorumlayarak Hz. İsa'nın "yaratıcı ilahi güce" sahip olduğunu öne sürdü. Oysa Kur'an "Allah'ın izniyle" ifadesiyle bu sınırı net çizer. Araç ile fail arasındaki fark, tevhidin temel direğidir.</p>
+      <div class="qbox"><div class="ar">أَنِّي أَخْلُقُ لَكُم مِّنَ الطِّينِ كَهَيْئَةِ الطَّيْرِ فَأَنفُخُ فِيهِ فَيَكُونُ طَيْرًا بِإِذْنِ اللَّهِ</div><div class="tr">"Ben size çamurdan kuş biçiminde bir şey yapar ve ona üflerim; Allah'ın izniyle kuş olur."</div><div class="ref">Âl-i İmrân Suresi, 49</div></div>
+    </div>
+    <div class="mir-vis rev-r">
+      <div class="mir-art"><div class="mir-placeholder"><div class="bico">🐦</div><div class="cap">Çamurdan Kuş<br>بإذن الله</div><div class="cap-s">Yaratma yalnızca Allah'a aittir</div></div></div>
+    </div>
+  </div>
+  <div class="mir-sep"></div>
+
+  <!-- 3 -->
+  <div class="mir-block">
+    <div class="mir-body rev-l">
+      <div class="mir-num">03</div>
+      <span class="mir-tag">Âl-i İmrân 49 · Mâide 110</span>
+      <h3>Doğuştan Körleri İyileştirme</h3>
+      <p>Hz. İsa, doğuştan kör olanları Allah'ın izniyle iyileştirdi. Kur'an'da kullanılan "el-ekme" kelimesi, tedavi edilebilir bir körlüğü değil; doğuştan hiç göremeyen tam körlüğü ifade eder. Bu, tıbbın o dönemde ve sonrasında da hiçbir şekilde açıklayamayacağı bir mucizeydi.</p>
+      <p>Doğuştan kör olan biri için görmek, yeni bir duyunun yoktan var edilmesidir. Göz mevcut ama işlevsel değildi — ya da hiç gelişmemişti. Allah'ın izniyle bu insanlar aniden gördüler. Hayatlarının ilk anında renkleri, yüzleri ve ışığı keşfettiler.</p>
+      <div class="dbox"><strong>Kalıcılığı:</strong> Sahabe ve tefsir âlimleri bu iyileştirmelerin tam ve kalıcı olduğunu aktarır. Mucize yarım değil, eksiksizdi. İyileşen kişi bir daha körlüğa dönmedi.</div>
+      <p>Bu mucize, aynı zamanda Hz. İsa'nın tebliğine karşı çıkan Yahudi din adamlarını da çaresiz bıraktı. İnkâr edemeyen bir kısım "büyücülük" dedi — oyrum bu, Allah'ın ayetine karşı acizliğin itirafından başka bir şey değildi.</p>
+      <div class="qbox"><div class="ar">وَتُبْرِئُ الْأَكْمَهَ وَالْأَبْرَصَ بِإِذْنِي</div><div class="tr">"Ve doğuştan körü ve alacalıyı benim iznimle iyileştirirdin."</div><div class="ref">Mâide Suresi, 110</div></div>
+    </div>
+    <div class="mir-vis rev-r">
+      <div class="mir-art"><div class="mir-placeholder"><div class="bico">👁️</div><div class="cap">Körü İyileştirme<br>يبصر بإذن الله</div><div class="cap-s">Hiç görmemişe görmek nasip oldu</div></div></div>
+    </div>
+  </div>
+  <div class="mir-sep"></div>
+
+  <!-- 4 -->
+  <div class="mir-block">
+    <div class="mir-body rev-l">
+      <div class="mir-num">04</div>
+      <span class="mir-tag">Âl-i İmrân 49 · Mâide 110</span>
+      <h3>Alacalıları (Lepraliyi) İyileştirme</h3>
+      <p>Cüzzam ve alacalık hastalığı, o dönemde toplumsal dışlanmanın sembolüydü. Hasta olanlar "kirli" sayılır, halkın arasına giremez, insanlarla temas edemezdi — "dokunulmaz" ilan edilirlerdi. Toplum onları görünmez yapmıştı.</p>
+      <p>Hz. İsa bu hastaları kaçınmak bir yana, onlara özellikle yaklaştı ve Allah'ın izniyle iyileştirdi. Bu, dönemin sosyal normlarını kıran, toplumun ret ettiğini kucaklayan, Allah'ın merhametini somut biçimde gösteren bir eylemdi.</p>
+      <div class="dbox"><strong>Toplumsal boyutu:</strong> Bu mucize yalnızca fiziksel bir iyileşme değil, aynı zamanda bir sosyal rehabilitasyondu. İyileşen kişi artık ailesine, topluluğuna ve tapınağa dönebiliyordu. Hz. İsa onları hem Allah'ın rahmetine hem de toplumun kucağına kavuşturdu.</div>
+      <p>Modern tıp bugün bazı cüzzam vakalarını tedavi edebilmektedir ama Hz. İsa'nın dönemindeki anlık, tam ve kalıcı iyileşme bugün de açıklanamaz. O anda gerçekleşen, yalnızca Allah'ın gücünün bir tecellisiydi.</p>
+      <div class="qbox"><div class="ar">وَتُبْرِئُ الْأَكْمَهَ وَالْأَبْرَصَ بِإِذْنِي</div><div class="tr">"Körü ve alacalıyı benim iznimle iyileştirirdin."</div><div class="ref">Mâide Suresi, 110</div></div>
+    </div>
+    <div class="mir-vis rev-r">
+      <div class="mir-art"><div class="mir-placeholder"><div class="bico">🌿</div><div class="cap">Alacalıyı İyileştirme<br>الشفاء من الله</div><div class="cap-s">Toplum dışı bırakılanlar kucaklandı</div></div></div>
+    </div>
+  </div>
+  <div class="mir-sep"></div>
+
+  <!-- 5 -->
+  <div class="mir-block">
+    <div class="mir-body rev-l">
+      <div class="mir-num">05</div>
+      <span class="mir-tag">Âl-i İmrân 49 · Mâide 110</span>
+      <h3>Ölüleri Diriltme</h3>
+      <p>Hz. İsa'nın en büyük ve en sarsıcı mucizesi, Allah'ın izniyle ölüleri diriltmesiydi. Bu, yalnızca Allah'a ait olan "ihya" (hayat verme) gücünün, Allah'ın izniyle bir kuluna tecelli etmesiydi. Hz. İsa her seferinde "Allah'ın izniyle" diyerek bu farkı özellikle vurguladı.</p>
+      <p>Birden fazla diriltme vakası gerçekleşti. Diriltilen kişiler konuştu, aileleriyle buluştu, toplumun gözü önünde yaşıyor olduğunu kanıtladı. Bu anlar hem Hz. İsa'nın tebliği için en güçlü delil, hem de insanlar için en derin etki noktasıydı.</p>
+      <div class="dbox"><strong>Teolojik önemi:</strong> Hz. Peygamber (s.a.v.) şöyle buyurmuştur: "İsa b. Meryem ölüleri dirilttiğinde, bu yapabilme gücü Allah'tandır; İsa kendisi yaratmaz, ancak Allah'ın ona vermesiyle yapar." Bu ifade mucizeyi hem teyit eder hem doğru çerçeveye koyar. Araç ile fail arasındaki fark hiçbir zaman unutulmamalıdır.</div>
+      <p>Ölümden dönmüş birinin ağzından çıkan sözler, inkârcıların bile görmezden gelemeyeceği bir delildi. Hz. İsa bu delili defalarca gösterdi; yine de Yahudi din adamlarının bir kısmı inat etti.</p>
+      <div class="qbox"><div class="ar">وَأُحْيِي الْمَوْتَىٰ بِإِذْنِ اللَّهِ</div><div class="tr">"Ve Allah'ın izniyle ölüleri diriltirim."</div><div class="ref">Âl-i İmrân Suresi, 49</div></div>
+    </div>
+    <div class="mir-vis rev-r">
+      <div class="mir-art"><div class="mir-placeholder"><div class="bico">🌟</div><div class="cap">Ölüleri Diriltme<br>يحيي الموتى بإذن الله</div><div class="cap-s">Hayat yalnızca Allah'tandır</div></div></div>
+    </div>
+  </div>
+  <div class="mir-sep"></div>
+
+  <!-- 6 -->
+  <div class="mir-block">
+    <div class="mir-body rev-l">
+      <div class="mir-num">06</div>
+      <span class="mir-tag">Mâide 112-115</span>
+      <h3>Gökten Sofra İnmesi — Mâide Mucizesi</h3>
+      <p>Havariler Hz. İsa'ya özel bir mucize istediler: "Ey Meryem oğlu İsa! Rabbin bize gökten bir sofra indirebilir mi?" Hz. İsa önce onları uyardı: "Eğer inanıyorsanız Allah'tan korkun." Havariler ısrar etti: "Ondan yeriz, kalplerimiz mutmain olur ve senin bize doğruyu söylediğini biliriz."</p>
+      <p>Hz. İsa dua etti: "Allah'ım Rabbimiz! Bize gökten bir sofra indir; o, önce gelenlerimize de sonra gelenlerimize de bayram ve senden bir işaret olsun. Bizi rızıklandır; sen rızıklandıranların en hayırlısısın."</p>
+      <div class="dbox"><strong>Allah'ın cevabı ve uyarısı:</strong> "Ben onu indireceğim. Ama bundan sonra sizden kim inkâr ederse, ona âlemlerde hiçbir kimseye vermediğim azabı vereceğim." Bu, nimet ile sorumluluğun bir arada geldiğini gösteren ilahi bir denge beyanıdır.</div>
+      <p>Bu mucize o kadar büyük bir etki bıraktı ki, Kur'an'ın 5. suresi "Mâide" (Sofra) adını bu olaydan almıştır. İslamiyet'te bir surenin adının doğrudan bir mucizeye referans vermesi, bu olayın ne denli önemli olduğunu göstermektedir.</p>
+      <div class="qbox"><div class="ar">اللَّهُمَّ رَبَّنَا أَنزِلْ عَلَيْنَا مَائِدَةً مِّنَ السَّمَاءِ تَكُونُ لَنَا عِيدًا</div><div class="tr">"Allah'ım Rabbimiz! Bize gökten bir sofra indir; o bizim için, önce gelenlerimize ve sonra gelenlerimize bir bayram ve senden bir işaret olsun."</div><div class="ref">Mâide Suresi, 114</div></div>
+    </div>
+    <div class="mir-vis rev-r">
+      <div class="mir-art"><div class="mir-placeholder"><div class="bico">🍽️</div><div class="cap">Gökten Sofra<br>المائدة من السماء</div><div class="cap-s">Bir surenin adı bu mucizeden</div></div></div>
+    </div>
+  </div>
+  <div class="mir-sep"></div>
+
+  <!-- 7 -->
+  <div class="mir-block">
+    <div class="mir-body rev-l">
+      <div class="mir-num">07</div>
+      <span class="mir-tag">Âl-i İmrân 49</span>
+      <h3>Gaybî Bilgiler Vermesi</h3>
+      <p>Hz. İsa, Allah'ın bildirmesiyle insanların evlerinde ne yediklerini ve ne sakladıklarını haber verdi. Evlerin içini görmeden, orada bulunmadan, kimseye sormadan bu bilgileri aktarması, Allah'tan aldığı ilahi bir sırdı.</p>
+      <p>Bu mucize özellikle şüphecilere ve inkârcılara yönelik güçlü bir delildi. "Bu nasıl bilebilir?" sorusu, "Allah'ın elçisi olduğu için" cevabını zorunlu kılıyordu. İnsanların gizli sakladıklarını bilmek, Allah'ın her şeyi bildiğinin ve bu bilgiyi elçisine aktardığının işaretiydi.</p>
+      <div class="dbox"><strong>İlm-i ledün:</strong> İslam âlimleri bu tür ilme "ilm-i ledün" der — Allah'ın doğrudan ihsanıyla verilen bilgi. Hz. İsa bu bilgiye kendi zekası ya da çabasıyla değil, Allah'ın bildirmesiyle ulaştı. Bu da onun Allah'a sonsuz bağımlılığının ve kulluğunun ifadesiydi.</div>
+      <p>Hz. İsa bu bilgiyi insanları utandırmak için kullanmadı; tebliğinin güvenilirliğini pekiştirmek, insanları Allah'a yöneltmek amacıyla gösterdi. Mucize bir araçtı; amaç hep Allah'a dönüşü sağlamaktı.</p>
+      <div class="qbox"><div class="ar">وَأُنَبِّئُكُم بِمَا تَأْكُلُونَ وَمَا تَدَّخِرُونَ فِي بُيُوتِكُمْ</div><div class="tr">"Yediğinizi ve evlerinizde biriktirdiklerinizi size haber veririm."</div><div class="ref">Âl-i İmrân Suresi, 49</div></div>
+    </div>
+    <div class="mir-vis rev-r">
+      <div class="mir-art"><div class="mir-placeholder"><div class="bico">🔮</div><div class="cap">Gaybî Bilgi<br>علم اللدني</div><div class="cap-s">Allah'ın bildirmesiyle bilinir</div></div></div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- HADİSLER -->
+<section id="hadisler">
+<div class="wrap">
+  <div class="sec-head rev">
+    <span class="sec-tag">Rivayetler</span>
+    <h2>Hz. İsa <span>Hakkında</span> <span class="g">Hadisler</span></h2>
+    <p>Hz. Peygamber'in (s.a.v.) Hz. İsa ile ilgili aktardığı sahih hadisler</p>
+    <div class="divider"></div>
+  </div>
+  <div class="hadis-filters">
+    <button class="hf-btn active" onclick="filterHadis('all',this)">Tümü</button>
+    <button class="hf-btn" onclick="filterHadis('kimlik',this)">Kimliği</button>
+    <button class="hf-btn" onclick="filterHadis('zuhd',this)">Zühdü</button>
+    <button class="hf-btn" onclick="filterHadis('mirac',this)">Mirac</button>
+    <button class="hf-btn" onclick="filterHadis('donus',this)">Geri Dönüşü</button>
+    <button class="hf-btn" onclick="filterHadis('deccal',this)">Deccal</button>
+  </div>
+  <p class="hadis-count">Toplam <span id="hcount">40</span> hadis gösteriliyor</p>
+  <div class="hadis-grid">
+
+    <div class="hadis-card rev" data-cat="kimlik"><span class="hc-cat">Kimliği</span><div class="hc-ar">عِيسَى ابْنُ مَرْيَمَ عَبْدُ اللهِ وَرَسُولُهُ</div><p class="hc-text">"İsa b. Meryem, Allah'ın kulu ve elçisidir; Meryem'e ilka edilen Kelimesi ve Allah'tan bir ruhtur."</p><p class="hc-ref">Buhârî — No: 3435</p></div>
+
+    <div class="hadis-card rev" data-cat="kimlik"><span class="hc-cat">Kimliği</span><p class="hc-text">"Ben Meryem oğlu İsa'ya dünya ve âhirette insanların en yakınıyım. Peygamberler, anneleri ayrı baba bir kardeşlerdir; aralarında peygamber yoktur."</p><p class="hc-ref">Buhârî — No: 3442</p></div>
+
+    <div class="hadis-card rev" data-cat="kimlik"><span class="hc-cat">Kimliği</span><p class="hc-text">"Kim İsa'nın Allah'ın kulu ve elçisi olduğuna, Meryem'e ilka edilen O'nun kelimesi ve Allah'tan bir ruh olduğuna ve cennetin hak olduğuna şahitlik ederse Allah onu cennete koyar."</p><p class="hc-ref">Buhârî & Müslim</p></div>
+
+    <div class="hadis-card rev" data-cat="kimlik"><span class="hc-cat">Kimliği</span><p class="hc-text">"Mesih Deccal ile Mesih İsa'yı birbirine karıştırmayın. Gerçek Mesih İsa b. Meryem Allah'ın elçisidir; yalancı mesih Deccal ise bir fitnedir."</p><p class="hc-ref">Müslim — Fiten</p></div>
+
+    <div class="hadis-card rev" data-cat="zuhd"><span class="hc-cat">Zühdü</span><p class="hc-text">"Dünyadan nasibini istiyorsan İsa'nın hali sana yeter: O kışın yün, yazın bitkiden elbise giyerdi. Uyku sermayesi toprak, yastığı taştı; kandil aya dayanır, barınak yeryüzüydü."</p><p class="hc-ref">Tirmizî — Zühd</p></div>
+
+    <div class="hadis-card rev" data-cat="zuhd"><span class="hc-cat">Zühdü</span><p class="hc-text">"Hz. İsa sabahleyin yalnızca tek yiyeceği olurdu; onu doğu ve batının hangi sakinleriyle paylaşacağını düşünmezdi. Eline ne geçerse onunla yetinirdi."</p><p class="hc-ref">İbn Mâce — Zühd</p></div>
+
+    <div class="hadis-card rev" data-cat="zuhd"><span class="hc-cat">Zühdü</span><p class="hc-text">"Peygamberlerin en zühd sahibi İsa b. Meryem'dir. Dünyadan en az payı alandır o. Allah'a olan yakınlığı ise peygamberlerin en büyüğü gibidir."</p><p class="hc-ref">Müsned-i Ahmed</p></div>
+
+    <div class="hadis-card rev" data-cat="zuhd"><span class="hc-cat">Zühdü</span><p class="hc-text">"İsa (a.s.) bir gün domuzla karşılaştı ve 'Selamünaleyküm' dedi. 'Niçin böyle yaptın?' diye sorulunca: 'Dilimi kötüye alıştırmak istemedim' dedi."</p><p class="hc-ref">İbn Kesîr — el-Bidâye</p></div>
+
+    <div class="hadis-card rev" data-cat="mirac"><span class="hc-cat">Mirac</span><p class="hc-text">"Mirac gecesinde ikinci semaya çıktım. Orada İsa b. Meryem ve Yahya b. Zekeriyya'yı gördüm. Her ikisi de birbiriyle akrabadır."</p><p class="hc-ref">Buhârî — No: 3887, Müslim</p></div>
+
+    <div class="hadis-card rev" data-cat="mirac"><span class="hc-cat">Mirac</span><p class="hc-text">"İkinci semada iki zata rastladım. Cebrail: 'Bu İsa ve Yahya'dır' dedi. Onlara selam verdim; 'Hoş geldin, sâlih kardeş ve sâlih peygamber' dediler."</p><p class="hc-ref">Buhârî — No: 3342</p></div>
+
+    <div class="hadis-card rev" data-cat="mirac"><span class="hc-cat">Mirac</span><p class="hc-text">"Mescid-i Aksa'da tüm peygamberler toplandı ve ben onlara imam olarak namaz kıldırdım. Aralarında İsa b. Meryem de vardı."</p><p class="hc-ref">Müslim — İsrâ Hadisi</p></div>
+
+    <div class="hadis-card rev" data-cat="donus"><span class="hc-cat">Geri Dönüşü</span><div class="hc-ar">وَالَّذِي نَفْسِي بِيَدِهِ لَيُوشِكَنَّ أَن يَنْزِلَ فِيكُمُ ابْنُ مَرْيَمَ</div><p class="hc-text">"Canım elinde olan Allah'a yemin olsun ki, Meryem oğlunun aranıza ineceği zaman yakındır; adil bir hakem olarak inecek, haçı kıracak, domuzu öldürecek ve cizyeyi kaldıracaktır."</p><p class="hc-ref">Buhârî — No: 2222, Müslim</p></div>
+
+    <div class="hadis-card rev" data-cat="donus"><span class="hc-cat">Geri Dönüşü</span><p class="hc-text">"İbn Meryem Şam'daki beyaz minareye, safran renginde iki parçadan oluşan elbise giymiş olarak iner. İki melek ona destek olur. Saçlarından su damlıyor gibi görünür."</p><p class="hc-ref">Müslim — Kitâbu'l-Fiten</p></div>
+
+    <div class="hadis-card rev" data-cat="donus"><span class="hc-cat">Geri Dönüşü</span><p class="hc-text">"Hz. İsa indiğinde imamlık yapmak isteyenler olur. O: 'Hayır, bu ümmet için imam sizsiniz; siz imamlık yapın' der ve Hz. Muhammed'in şeriatıyla hükmeder."</p><p class="hc-ref">Müslim — Fiten</p></div>
+
+    <div class="hadis-card rev" data-cat="donus"><span class="hc-cat">Geri Dönüşü</span><p class="hc-text">"Meryem oğlu Mekke'ye uğrayacak ve hac ya da umre yapacak, ya da ikisini birlikte yapacaktır."</p><p class="hc-ref">Müslim — No: 1252</p></div>
+
+    <div class="hadis-card rev" data-cat="donus"><span class="hc-cat">Geri Dönüşü</span><p class="hc-text">"İsa b. Meryem iner; yeryüzünde kırk yıl kalır, sonra vefat eder. Müslümanlar onun cenaze namazını kılar."</p><p class="hc-ref">Ebû Dâvûd — Melâhim</p></div>
+
+    <div class="hadis-card rev" data-cat="donus"><span class="hc-cat">Geri Dönüşü</span><p class="hc-text">"Meryem oğlu Medine'ye iner; onun namazını kılar ve onu Hz. Peygamber'in yanına defnederler. O gün kabrin yanında iki mezar boşluğu bulunur."</p><p class="hc-ref">Tirmizî — Fiten, İbn Mâce</p></div>
+
+    <div class="hadis-card rev" data-cat="donus"><span class="hc-cat">Geri Dönüşü</span><p class="hc-text">"İsa b. Meryem'in zamanında yeryüzü öylesine bereketli olur ki bir nar kabuğu bir topluluğa gölgelik eder; süt öylesine bereketlenir ki bir deve birçok insana yeter."</p><p class="hc-ref">İbn Mâce — Fiten</p></div>
+
+    <div class="hadis-card rev" data-cat="deccal"><span class="hc-cat">Deccal</span><p class="hc-text">"Vallahi İsa b. Meryem Deccal'i görür görmez Deccal erimeye başlar; tıpkı suyun tuzu erittiği gibi. Allah onu İsa'nın eliyle helak eder."</p><p class="hc-ref">Müslim — No: 2897</p></div>
+
+    <div class="hadis-card rev" data-cat="deccal"><span class="hc-cat">Deccal</span><p class="hc-text">"İsa b. Meryem Deccal'i Lüd Kapısı'nda yakalar ve öldürür. Sonra mızrağını kaldırır ve üzerindeki kana herkesi şahit eder."</p><p class="hc-ref">Müslim — Fiten</p></div>
+
+    <div class="hadis-card rev" data-cat="deccal"><span class="hc-cat">Deccal</span><p class="hc-text">"Deccal, İsa b. Meryem'i gördüğünde tuz gibi eriyeceği anlatılır. Kaçmak isterse İsa onu yakalar ve Lüd'de helak eder."</p><p class="hc-ref">Ebû Dâvûd — Melâhim</p></div>
+
+    <div class="hadis-card rev" data-cat="kimlik"><span class="hc-cat">Kimliği</span><p class="hc-text">"Kıyametten önce Hz. İsa inecek; Allah'a kavuşana kadar İslam şeriatıyla hükmedecektir. Onun hükmünden başka bir hüküm kalmayacak."</p><p class="hc-ref">Ahmed b. Hanbel — Müsned</p></div>
+
+    <div class="hadis-card rev" data-cat="kimlik"><span class="hc-cat">Kimliği</span><p class="hc-text">"Benden sonra peygamber yoktur. Yalnızca Hz. İsa yeniden inecek; o ise benim şeriatımla hükmedecek, yeni bir şeriat getirmeyecektir."</p><p class="hc-ref">Müsned — İbn Hanbel</p></div>
+
+    <div class="hadis-card rev" data-cat="zuhd"><span class="hc-cat">Zühdü</span><p class="hc-text">"İsa b. Meryem şöyle derdi: 'Dünya bana köprü gibidir; üzerinden geç, üzerine ev kurma.'"</p><p class="hc-ref">İbn Asâkir — Tarih</p></div>
+
+    <div class="hadis-card rev" data-cat="zuhd"><span class="hc-cat">Zühdü</span><p class="hc-text">"Hz. İsa bir gün bir katırın yanından geçti. 'Bu kimin katırı?' diye sordu. 'Benim' dediler. 'Peki sen ne biniyorsun?' diye sorunca adam şaşırdı. Hz. İsa: 'İnsan kendi bineğini kullansa ya' dedi ve devam etti yürümeye."</p><p class="hc-ref">İhyâ-u Ulûmi'd-Din — Gazâlî</p></div>
+
+    <div class="hadis-card rev" data-cat="donus"><span class="hc-cat">Geri Dönüşü</span><p class="hc-text">"Hz. İsa haçı kırdığında ve domuzu öldürdüğünde ehl-i kitabın tamamı onun gerçek olduğunu anlar ve iman eder. O dönemde tek bir millet olur: İslam."</p><p class="hc-ref">Buhârî & Müslim — Nüzül Hadisleri</p></div>
+
+    <div class="hadis-card rev" data-cat="mirac"><span class="hc-cat">Mirac</span><p class="hc-text">"Hz. İsa'nın fiziksel görünümü hakkında: Orta boylu, kırmızıya çalan beyaz tenli, düz saçlı ve sanki ıslak çıkmış gibi damlayan saçlarıyla tasvir edilmiştir."</p><p class="hc-ref">Buhârî — No: 3438</p></div>
+
+    <div class="hadis-card rev" data-cat="deccal"><span class="hc-cat">Deccal</span><p class="hc-text">"Hz. İsa'nın döneminde Ye'cüc ve Me'cüc serbest kalır; yeryüzünde fesat çıkarır. Hz. İsa dua eder ve Allah onları bir gecede helak eder."</p><p class="hc-ref">Müslim — Fiten</p></div>
+
+    <div class="hadis-card rev" data-cat="donus"><span class="hc-cat">Geri Dönüşü</span><p class="hc-text">"İsa'nın zamanında aslan koyunlarla, çocuklar yılanlarla oynar; onlar zarar vermez. Kin ve düşmanlık kalkar; tüm insanlar barış içinde yaşar."</p><p class="hc-ref">İbn Mâce — Fiten</p></div>
+
+    <div class="hadis-card rev" data-cat="donus"><span class="hc-cat">Geri Dönüşü</span><p class="hc-text">"Hz. İsa'nın döneminde mal o kadar çoğalır ki kimse zekat almak istemez. İnsanlar birbirlerine zekat vermeye çalışır ama kabul eden bulunmaz."</p><p class="hc-ref">Buhârî & Müslim — Nüzül Rivayetleri</p></div>
+
+    <div class="hadis-card rev" data-cat="kimlik"><span class="hc-cat">Kimliği</span><p class="hc-text">"Kim İsa b. Meryem'i Allah'ın oğlu zannederse şüphesiz küfre düşmüştür. O yalnızca Allah'ın kulu ve elçisidir; Allah'ın 'Ol' demesiyle yaratılmıştır."</p><p class="hc-ref">Buhârî — Enbiyâ</p></div>
+
+    <div class="hadis-card rev" data-cat="kimlik"><span class="hc-cat">Kimliği</span><p class="hc-text">"Dünyada İsa'yı en iyi tanıyan benim. Onunla aramda başka bir peygamber yoktur (yani onu en iyi bilen ve ona en yakın olan benim)."</p><p class="hc-ref">Buhârî — No: 3442</p></div>
+
+    <div class="hadis-card rev" data-cat="zuhd"><span class="hc-cat">Zühdü</span><p class="hc-text">"İsa b. Meryem, dünyada en az makam arayan peygamberdir. Hiçbir zaman şöhret peşinde koşmadı; hep geri planda kalmayı tercih etti."</p><p class="hc-ref">Müsned — rivayet</p></div>
+
+    <div class="hadis-card rev" data-cat="mirac"><span class="hc-cat">Mirac</span><p class="hc-text">"İkinci semada İsa b. Meryem ve Yahya'yı gördüm. Her ikisi de bana 'Hoş geldin, sâlih peygamber!' diyerek karşıladı. Yüzlerinde nur vardı."</p><p class="hc-ref">Buhârî — Mirâc Rivayeti</p></div>
+
+    <div class="hadis-card rev" data-cat="deccal"><span class="hc-cat">Deccal</span><p class="hc-text">"Deccal'in alnında 'kâfir' yazılıdır. Hz. İsa indiğinde ve onu öldürdüğünde, o yazıyı herkes görür ve Deccal'in sahteliği kesin olarak anlaşılır."</p><p class="hc-ref">Müslim — Fiten</p></div>
+
+    <div class="hadis-card rev" data-cat="donus"><span class="hc-cat">Geri Dönüşü</span><p class="hc-text">"Hz. İsa nüzul ettiğinde cizyeyi kaldıracak. Bu, artık tek bir dinin — İslam'ın — geçerli olacağının ve herkesin gönüllü olarak iman edeceğinin işaretidir."</p><p class="hc-ref">Buhârî — Nüzül Hadisleri</p></div>
+
+    <div class="hadis-card rev" data-cat="kimlik"><span class="hc-cat">Kimliği</span><p class="hc-text">"Allah, Hz. Âdem ile Hz. İsa'yı birbiriyle kıyaslar: İkisi de babasız yaratılmıştır. Âdem topraktan, İsa 'Ol!' emriyle. Bu, Allah'ın kudretinin sınırsızlığının göstergesidir."</p><p class="hc-ref">Âl-i İmrân 59 — Tefsir</p></div>
+
+    <div class="hadis-card rev" data-cat="zuhd"><span class="hc-cat">Zühdü</span><p class="hc-text">"İsa b. Meryem: 'Açlık benim katığım, korku benim elbisem, yün benim giysim, sabah ışığı benim kandilim, gezme benim bineğimdir' derdi."</p><p class="hc-ref">İhyâ-u Ulûmid-Din — Gazâlî</p></div>
+
+    <div class="hadis-card rev" data-cat="donus"><span class="hc-cat">Geri Dönüşü</span><p class="hc-text">"Hz. İsa yeryüzüne indiğinde İslam'dan başka din kabul etmeyecek; o dönem Allah'ın son hüccetinin insanlığa sunulduğu dönem olacaktır."</p><p class="hc-ref">Ahmed b. Hanbel</p></div>
+
+  </div>
+</div>
+</section>
+
+<!-- GERİ DÖNÜŞ -->
+<section id="donus">
+<div class="wrap">
+  <div class="sec-head rev">
+    <span class="sec-tag">Âhirzaman · Kıyamet Alametleri</span>
+    <h2>Hz. İsa'nın <span class="g">Geri Dönüşü</span></h2>
+    <p>Kıyametten önce gerçekleşecek en büyük olaylardan biri — adım adım, sahih hadislerle</p>
+    <div class="divider"></div>
+  </div>
+  <div class="donus-intro rev">
+    <div class="big-ar">وَإِنَّهُ لَعِلْمٌ لِّلسَّاعَةِ فَلَا تَمْتَرُنَّ بِهَا وَاتَّبِعُونِ ۚ هَٰذَا صِرَاطٌ مُّسْتَقِيمٌ</div>
+    <p>"O (Hz. İsa), kıyametin bilgisidir; o saate dair şüphe etmeyin ve bana uyun. İşte bu doğru yoldur." (Zuhruf, 61)</p>
+    <p>Müfessirlerin büyük çoğunluğu bu ayetin Hz. İsa'nın nüzulüne, yani kıyametten önce yeryüzüne inmesine işaret ettiği görüşündedir. Bu, İslam'ın temel akide unsurlarından biridir ve sahih hadislerle sabit olan bir hakikattir.</p>
+  </div>
+  <div class="donus-tl">
+
+    <div class="dt-item rev"><div class="dt-dot-col"><div class="dt-dot"></div></div>
+    <div class="dt-body"><h3><span class="n">01</span> Gökte Bekleme Hali</h3>
+    <p>Hz. İsa yaklaşık 2000 yıldır ikinci semada, Yahya (a.s.) ile birlikte Allah'ın belirlediği vakti beklemektedir. Bu bekleme hali, diri ve bedeniyle gökte bulunmasının süregelen gerçeğidir. Hz. Peygamber Mirac'ta onu orada bizzat gördü, selam verdi ve "Hoş geldin, salih peygamber" karşılığını aldı.</p>
+    <p>Allah onun için vakti belirlemiştir. O vakit, kıyametin yaklaşması ve Deccal fitnesinin zirveye ulaşmasıyla gelecektir. O gün Hz. İsa Allah'ın emriyle yere inecek ve görevini tamamlayacaktır.</p>
+    <div class="had">"Miraç gecesinde ikinci katta İsa ve Yahya'yı gördüm." (Buhârî, Müslim)</div></div></div>
+
+    <div class="dt-item rev"><div class="dt-dot-col"><div class="dt-dot"></div></div>
+    <div class="dt-body"><h3><span class="n">02</span> Deccal'in Çıkışı ve Büyük Fitne</h3>
+    <p>Hz. İsa'nın nüzulünden önce, Deccal (tek gözlü, büyük fitne kaynağı) çıkar ve kendisinin "rab" olduğunu iddia eder. Büyük mucizeler gösterir, insanları dinden çıkarmaya çalışır. Deccal'in fitnesine kapılanlar çok sayıda olacak; müminler büyük baskıyla karşılaşacaktır.</p>
+    <p>Deccal yeryüzünde kırk gün dolaşır (bir günü bir yıl, bir günü bir ay, bir günü bir hafta, kalanlar normal gün). Hz. Peygamber bu konuya büyük önem vermiş ve: "Âdem'in yaratılışından kıyamete kadar Deccal'den büyük fitne yoktur." buyurmuştur.</p>
+    <div class="had">"Deccal sol gözü kör, alınta 'kâfir' yazılı biridir; bu yazıyı her Müslüman okuyabilir." (Müslim)</div></div></div>
+
+    <div class="dt-item rev"><div class="dt-dot-col"><div class="dt-dot gold"></div></div>
+    <div class="dt-body hl"><h3><span class="n g">03</span> Nüzul — Şam'a İniş</h3>
+    <p>Hz. İsa, Şam'daki Beyaz Minare'nin doğusuna iner. Safran renginde iki parçadan oluşan elbise giyecektir. Saçından su damlar gibi görünecek; iki melek omuzlarına destek olacaktır. Bastığı yerde hiçbir kâfir yaşayamaz — nefesi onları yok eder.</p>
+    <p>Nüzul saatinde Müslümanlar sabah namazına durmuş olacak; imamları ona öne geçmesini isteyecek, Hz. İsa ise: "Hayır, bu ümmet için imam sizsiniz; siz imamlık yapın." diyecek ve Hz. Muhammed'in şeriatıyla hükmedeceğini bildirecektir. Bu, onun yeni bir din getirmeyeceğinin, İslam şeriatıyla amel edeceğinin kesin beyanıdır.</p>
+    <div class="had">"İbn Meryem, Şam'daki beyaz minareye safran elbise giymiş olarak iner; iki melek ona destek olur, saçlarından su damlıyor gibi görünür." (Müslim, Kitâbu'l-Fiten)</div></div></div>
+
+    <div class="dt-item rev"><div class="dt-dot-col"><div class="dt-dot gold"></div></div>
+    <div class="dt-body hl"><h3><span class="n g">04</span> Deccal'in Öldürülmesi</h3>
+    <p>Hz. İsa'nın en öncelikli görevi Deccal'i ortadan kaldırmaktır. Deccal, Hz. İsa'yı gördüğünde tuz gibi erimeye başlar; kaçmak ister fakat Hz. İsa onu Lüd Kapısı'nda yakalar ve öldürür. Mızrağındaki kana herkesi şahit eder.</p>
+    <p>Deccal'e iman etmiş olan Yahudilerden yetmiş bin kişi bu anda helak olur. Deccal'in "ilah" olmadığı, sahte olduğu tüm dünyaya kesin biçimde ispatlanır. O güne kadar yanılmış ve aldanmış olanların yüreğinde gerçek apaçık görünür.</p>
+    <div class="had">"Vallahi İsa b. Meryem Deccal'i görür görmez Deccal erimeye başlar; tıpkı suyun tuzu erittiği gibi. Allah onu İsa'nın eliyle helak eder." (Müslim)</div></div></div>
+
+    <div class="dt-item rev"><div class="dt-dot-col"><div class="dt-dot"></div></div>
+    <div class="dt-body"><h3><span class="n">05</span> Haç'ı Kırması ve Domuzu Öldürmesi</h3>
+    <p>Hz. İsa yeryüzünde otorite kurduktan sonra haçı kıracak ve domuzu öldürecektir. Bu sembolik eylemler büyük bir anlam taşır: Hristiyanlığın tahrif edilmiş öğretilerinin ve sembollerinin artık geçersiz olduğunun ilanıdır.</p>
+    <p>"Haçı kırması" Hristiyanların çarmıh merkezli sapkın inançlarının sona erişini, "domuzu öldürmesi" ise İslam'ın haram kıldığı bu hayvanın artık helal sayılamayacağının göstergesidir. O dönemde tüm ehl-i kitap gerçeği görür ve Hz. İsa'ya iman eder.</p>
+    <div class="had">"Meryem oğlu haçı kıracak, domuzu öldürecek, cizyeyi kaldıracak." (Buhârî, Müslim)</div></div></div>
+
+    <div class="dt-item rev"><div class="dt-dot-col"><div class="dt-dot"></div></div>
+    <div class="dt-body"><h3><span class="n">06</span> Ye'cüc ve Me'cüc Fitnesi</h3>
+    <p>Deccal'in helakından sonra Ye'cüc ve Me'cüc (Gog ve Magog) serbest kalır. Yeryüzünde büyük bir fesat çıkarır, her su kaynağını tüketir, her mahsulu mahveder. Hz. İsa ve yanındaki Müslümanlar Tur Dağı'na sığınır.</p>
+    <p>Hz. İsa dua eder: "Allah'ım! Kulların helak oldu; benim için bir yol aç." Allah, Ye'cüc ve Me'cüc'ü boyunlarına gelen bir bela (ülser veya böcek) ile bir gecede helak eder. Sabaha karşı hepsi ölmüş bulunur. Allah büyük yağmurlar gönderir ve yeryüzü temizlenir.</p>
+    <div class="had">"İsa ve yanındakiler dua eder; Allah onları boyunlarındaki bir veba ile helak eder. Sabaha kadar hepsi ölmüştür." (Müslim, Fiten)</div></div></div>
+
+    <div class="dt-item rev"><div class="dt-dot-col"><div class="dt-dot gold"></div></div>
+    <div class="dt-body hl"><h3><span class="n g">07</span> Adalet, Huzur ve Bereket Dönemi</h3>
+    <p>Ye'cüc-Me'cüc fitnesinin sona ermesinin ardından yeryüzünde büyük bir huzur ve bereket dönemi başlar. Hz. İsa, kırk yıl boyunca İslam şeriatıyla adaletle hükmeder. Kin ve düşmanlık kalkar; aslanlar koyunlarla, çocuklar yılanlarla oynar — zarar vermez.</p>
+    <p>Bolluk o denli artar ki: Nar kabuğu bir kabilenin gölgesine yeter, tek bir inek sürüye yetecek kadar süt verir. Mal o kadar çoğalır ki kimse zekat almak istemez; insanlar birbirine zekat vermeye çalışır ama kabul eden bulunmaz. İnsanlık tarihinin en büyük adalet ve bereket çağı yaşanır.</p>
+    <div class="had">"İsa b. Meryem adaletle hükmeder; mal bollaşır, kimse kabul etmez; nar kabuğu bile gölge olur, aslan koyunla, çocuk yılanla oynar." (İbn Mâce, Fiten)</div></div></div>
+
+    <div class="dt-item rev"><div class="dt-dot-col"><div class="dt-dot"></div></div>
+    <div class="dt-body"><h3><span class="n">08</span> Hac, İbadet ve Kâbe'yi Tavaf</h3>
+    <p>Hz. İsa nüzulünden sonra hac görevini bizzat eda eder. Hz. Peygamber: "Meryem oğlu Mekke'ye mutlaka gelecek ve haccedecektir." buyurmuştur. Hz. İsa hem hac hem umre yapacak, Kâbe'yi tavaf edecektir.</p>
+    <p>Bu, İslam'ın tüm peygamberlerin ortak dininin son ve muhteşem göstergesidir. Hz. İbrahim'in inşa ettiği, Hz. Muhammed'in kıble edindiği Kâbe'yi, Hz. İsa da aynı tevhid inancıyla tavaf edecektir. Hepsinin Rabbi birdir, hepsinin kıblesi birdir.</p>
+    <div class="had">"Meryem oğlu Mekke'ye uğrayacak ve hac ya da umre yapacak, ya da ikisini birlikte yapacaktır." (Müslim — No: 1252)</div></div></div>
+
+    <div class="dt-item rev"><div class="dt-dot-col"><div class="dt-dot gold"></div></div>
+    <div class="dt-body hl"><h3><span class="n g">09</span> Vefatı ve Medine'de Defni</h3>
+    <p>Hz. İsa yeryüzünde kırk yıl kaldıktan sonra vefat eder. En sahih rivayete göre Medine-i Münevvere'de, Hz. Peygamber'in (s.a.v.) yanında toprağa verilir. "O gün kabrin yanında iki mezar boşluğu bulunur" hadisi buna işaret eder.</p>
+    <p>Bu son derece anlamlıdır: İki büyük peygamber, birbirlerine derin bir sevgi besleyerek aynı kutsal toprakta yan yana yatmaktadır. Hz. İsa, Allah'ın elçisi olarak görevini tamamlamış; dünyaya geldiğinde "Ben Allah'ın kuluyum" diyen bu mübarek insan, son nefesinde de Allah'a tam teslimiyetle gitmiştir.</p>
+    <div class="had">"Meryem oğlu Medine'ye iner; onun namazını kılar ve onu Hz. Peygamber'in yanına defnederler. İkisi birlikte yatarlar." (Tirmizî, İbn Mâce)</div></div></div>
+
+  </div>
+</div>
+</section>
+
+<!-- MİRAS / VEFAT -->
+<section id="vefat">
+<div class="wrap">
+  <div class="sec-head rev">
+    <span class="sec-tag">Ebedî Miras</span>
+    <h2>Hz. İsa'nın <span>Mirası</span></h2>
+    <p>Bir peygamberin bıraktığı iz — İslam akidesindeki yeri ve ebedî önemi</p>
+    <div class="divider"></div>
+  </div>
+  <div class="vefat-box rev">
+    <div class="big-q">قَالَ إِنِّي عَبْدُ اللَّهِ ۖ آتَانِيَ الْكِتَابَ وَجَعَلَنِي نَبِيًّا</div>
+    <p>"Dedi ki: Ben Allah'ın kuluyum. Bana kitap verdi ve beni peygamber kıldı." (Meryem, 30)</p>
+    <p>Bu sözler hayatının ilk gününde, beşikte söylendi. Ve bu sözler Hz. İsa'nın tüm hayatının, tüm tebliğinin ve kıyamette vereceği tüm cevapların özüdür. Bir kulun Allah'a tam bağımlılığı, tam teslimiyeti ve tam doğruluğu.</p>
+    <p class="attr">Hz. İsa'nın kendi sözleri — Meryem Suresi, 30. ayet</p>
+  </div>
+  <div class="vefat-stats rev">
+    <div class="vst"><span class="n">93</span><span class="l">Kur'an'daki Geçiş Sayısı</span></div>
+    <div class="vst"><span class="n">25</span><span class="l">Kur'an'da Geçtiği Sure</span></div>
+    <div class="vst"><span class="n">2</span><span class="l">Milyar+ Hz. İsa'yı Seven</span></div>
+    <div class="vst"><span class="n">7+</span><span class="l">Büyük Mucize</span></div>
+    <div class="vst"><span class="n">∞</span><span class="l">Allah'ın Ona Duyduğu Sevgi</span></div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-ar">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+  <p>"O münezzehtir. O, tek ve kahhar olan Allah'tır." (Zümer, 4)</p>
+  <p>Hz. İsa (a.s.) Allah'ın kulu ve elçisidir. Bu site İslam akidesi çerçevesinde hazırlanmıştır.</p>
+  <p class="ft-src">Kur'ân-ı Kerîm · Sahîh-i Buhârî · Sahîh-i Müslim · Sünen-i Tirmizî · Sünen-i İbn Mâce · Ebû Dâvûd · Müsned-i Ahmed · Tefsir-i İbn Kesîr · Tefsir-i Taberî · İhyâ-u Ulûmid-Din</p>
+</footer>
+
+<script>
+// Starfield
+const canvas = document.getElementById('bg-c');
+const ctx = canvas.getContext('2d');
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+resize();window.addEventListener('resize',resize);
+const stars=Array.from({length:220},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.1+0.15,sp:Math.random()*0.0003+0.00008,ph:Math.random()*Math.PI*2,g:Math.random()>0.88}));
+function draw(t){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{
+    const a=0.12+0.5*Math.abs(Math.sin(s.ph+t*s.sp*1000));
+    ctx.beginPath();ctx.arc(s.x*canvas.width,s.y*canvas.height,s.r,0,Math.PI*2);
+    ctx.fillStyle=s.g?`rgba(180,150,70,${a})`:`rgba(140,200,160,${a*0.55})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+// Scroll reveal
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v');});},{threshold:0.07});
+document.querySelectorAll('.rev,.rev-l,.rev-r').forEach(el=>obs.observe(el));
+
+// Stagger cards
+document.querySelectorAll('.loves-grid,.sifat-grid,.hadis-grid').forEach(g=>{
+  Array.from(g.children).forEach((c,i)=>{c.style.transitionDelay=(i*0.06)+'s';});
+});
+
+// Hadis filter
+function filterHadis(cat, btn){
+  document.querySelectorAll('.hf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  let count=0;
+  document.querySelectorAll('.hadis-card').forEach(c=>{
+    if(cat==='all'||c.dataset.cat===cat){c.classList.remove('hidden');count++;}
+    else c.classList.add('hidden');
+  });
+  document.getElementById('hcount').textContent=count;
+}
+</script>
